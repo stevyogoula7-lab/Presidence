@@ -179,6 +179,34 @@
       .hero-zoom, .video-playing-dot, .panel-enter { animation: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
+    /* Filigrane animé du sceau (contenus sans image ni vidéo) */
+    .seal-bg { position: relative; isolation: isolate; overflow: hidden; }
+    .seal-mark { position:absolute; z-index:-1; pointer-events:none; width:min(78%,300px); aspect-ratio:1; right:-6%; top:50%; transform:translateY(-50%); }
+    .seal-mark::before { content:""; position:absolute; inset:6%; border-radius:50%; background:conic-gradient(from 0deg,transparent,rgba(0,158,96,.22),transparent 35%,rgba(252,209,22,.28),transparent 68%,rgba(58,117,196,.22),transparent); -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%); mask:radial-gradient(circle,transparent 62%,#000 63%); animation:sealSpin 14s linear infinite; }
+    .seal-mark img { width:100%; height:100%; object-fit:contain; opacity:.11; animation:sealBreathe 7s ease-in-out infinite; }
+    .seal-mark.seal-center { left:50%; right:auto; transform:translate(-50%,-50%); width:min(90%,360px); }
+    .seal-bg:hover .seal-mark img { opacity:.18; }
+    @keyframes sealSpin { to { transform:rotate(360deg); } }
+    @keyframes sealBreathe { 0%,100% { transform:scale(.95) translateY(4px) rotate(-2deg); } 50% { transform:scale(1.05) translateY(-5px) rotate(2deg); } }
+
+    /* Portrait officiel */
+    .portrait-wrap { position:relative; padding:3px; border-radius:1.7rem; overflow:hidden; box-shadow:0 30px 60px -28px rgba(0,115,70,.45); transition:transform .5s ease, box-shadow .5s ease; animation:portraitIn 1.1s cubic-bezier(.22,1,.36,1) both; }
+    .portrait-wrap::before { content:""; position:absolute; inset:-40%; background:conic-gradient(#009E60,#FCD116,#3A75C4,#FFFBE6,#009E60); animation:sealSpin 12s linear infinite; }
+    .portrait-wrap > div { position:relative; }
+    .portrait-wrap:hover { transform:translateY(-6px); box-shadow:0 40px 70px -28px rgba(0,115,70,.55); }
+    .portrait-photo img { transform-origin:50% 25%; transition:transform 1.4s cubic-bezier(.22,1,.36,1), filter .6s; filter:contrast(1.03) saturate(1.05); }
+    .portrait-wrap:hover .portrait-photo img { transform:scale(1.055); }
+    .portrait-photo::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%); transform:translateX(-120%); animation:portraitShine 8s ease-in-out 1.5s infinite; }
+    @keyframes portraitShine { 0% { transform:translateX(-120%); } 22%,100% { transform:translateX(120%); } }
+    @keyframes portraitIn { from { opacity:0; transform:translateY(26px) scale(.97); } to { opacity:1; transform:none; } }
+
+    /* Bannière du Palais */
+    .palace-photo { object-position:50% 0; transform-origin:50% 0; animation:palaceZoom 24s ease-in-out infinite alternate; }
+    @keyframes palaceZoom { from { transform:scale(1); } to { transform:scale(1.06); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .seal-mark::before, .seal-mark img, .portrait-wrap, .portrait-wrap::before, .portrait-photo::after, .palace-photo { animation:none !important; }
+    }
   </style>
 </head>
 
@@ -352,53 +380,24 @@
   <!-- Contenu principal -->
   <main style="padding-top: var(--site-chrome-height);">
     <!-- Bannière architecturale Palais Rénovation -->
-    <div class="relative bg-mist border-b border-slate-200/80 overflow-hidden">
-      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-5 sm:pt-6 pb-2">
-        <div class="relative h-36 sm:h-48 lg:h-56 rounded-3xl overflow-hidden border border-gabon-goldDark/35 bg-gradient-to-r from-gabon-greenPale via-white to-gabon-bluePale shadow-sm">
-          <img
-            src="https://www.rfi.fr/fr/afrique/20250123-gabon-le-premier-tour-de-l-%C3%A9lection-pr%C3%A9sidentielle-fix%C3%A9-au-12-avril/?auto=format&fit=crop&w=2000&q=80"
-            onerror="handlePalaceBannerFallback(this)"
-            alt="Façade architecturale du Palais Rénovation — Libreville"
-            class="hero-zoom w-full h-full object-cover object-center opacity-75"
-          />
-          <svg id="palace-banner-fallback" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" class="hidden absolute inset-0 w-full h-full" aria-hidden="true">
-            <defs>
-              <linearGradient id="palaceSky" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#E6F5EE" />
-                <stop offset="50%" stop-color="#FFFBE6" />
-                <stop offset="100%" stop-color="#EBF2FC" />
-              </linearGradient>
-            </defs>
-            <rect width="1440" height="280" fill="url(#palaceSky)" />
-            <path d="M180 280V145h1080v135H180z" fill="#FFFFFF" stroke="#C9A227" stroke-width="2" />
-            <path d="M540 145l180-78 180 78H540z" fill="#009E60" fill-opacity="0.16" stroke="#007346" stroke-width="2" />
-            <g fill="#275696" fill-opacity="0.18">
-              <rect x="240" y="165" width="28" height="115" rx="4" />
-              <rect x="310" y="165" width="28" height="115" rx="4" />
-              <rect x="380" y="165" width="28" height="115" rx="4" />
-              <rect x="1032" y="165" width="28" height="115" rx="4" />
-              <rect x="1102" y="165" width="28" height="115" rx="4" />
-              <rect x="1172" y="165" width="28" height="115" rx="4" />
-            </g>
-            <rect x="650" y="175" width="140" height="105" rx="8" fill="#FCD116" fill-opacity="0.28" stroke="#C9A227" stroke-width="2" />
-          </svg>
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/92 via-white/70 to-white/35"></div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/85 to-transparent"></div>
-          <div class="relative z-10 h-full px-6 sm:px-9 flex flex-col sm:flex-row sm:items-end justify-between pb-5 sm:pb-6 gap-3">
-            <div class="space-y-1">
-              <div class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.24em] uppercase text-gabon-greenDark">
+    <div class="relative bg-mist border-b border-slate-200/80">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-5 sm:py-6">
+        <div class="relative h-64 sm:h-80 lg:h-[460px] rounded-3xl overflow-hidden border border-gabon-goldDark/40 shadow-lg bg-ink">
+          <img src="palais.jpg" alt="Façade du Palais Rénovation, Libreville" class="palace-photo w-full h-full object-cover" />
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 px-6 sm:px-9 pb-5 sm:pb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.24em] uppercase text-gabon-gold">
                 <span class="w-5 h-[2px] bg-gabon-gold"></span>
                 <span data-i18n="hero_eyebrow">Palais Rénovation • Libreville</span>
               </div>
-              <div class="font-display text-lg sm:text-2xl font-semibold tracking-[0.12em] text-ink">
-                Édifice de la Présidence de la République
-              </div>
+              <div class="font-display text-lg sm:text-3xl font-semibold tracking-[0.1em] text-white">Présidence de la République</div>
             </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-[10px] font-semibold tracking-[0.16em] uppercase text-gabon-blueDark w-fit">
-              <span class="w-2 h-2 rounded-full bg-gabon-green"></span>
-              <span>Siège des Institutions</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 text-[10px] font-semibold tracking-[0.16em] uppercase text-gabon-blueDark w-fit">
+              <span class="w-2 h-2 rounded-full bg-gabon-green"></span><span>Siège des Institutions</span>
             </div>
           </div>
+          <div class="gabon-flag-bar absolute inset-x-0 bottom-0"></div>
         </div>
       </div>
     </div>
@@ -439,19 +438,19 @@
           </div>
 
           <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-[420px] rounded-3xl bg-white border border-gabon-goldDark/40 shadow-lg overflow-hidden">
+            <div class="portrait-wrap w-full max-w-[420px]"><div class="rounded-3xl bg-white overflow-hidden">
               <div class="h-1.5 w-full flex">
                 <span class="flex-1 bg-gabon-green"></span>
                 <span class="flex-1 bg-gabon-gold"></span>
                 <span class="flex-1 bg-gabon-blue"></span>
               </div>
-              <div class="aspect-[4/5] relative bg-gradient-to-b from-gabon-greenPale/50 via-ivory to-white">
+              <div class="portrait-photo overflow-hidden aspect-[4/5] relative bg-gradient-to-b from-gabon-greenPale/50 via-ivory to-white">
                 <img
                   id="president-portrait-img"
                   src="ARE.jpeg"
                   alt="Portrait officiel — Brice Clotaire Oligui Nguema, Président de la République"
                   class="w-full h-full object-cover object-top select-none"
-                  onerror="handlePortraitFallback(this)"
+                  onerror="window.handlePortraitFallback && handlePortraitFallback(this)"
                 />
                 <img
                   id="president-portrait-fallback"
@@ -469,7 +468,7 @@
                 </div>
                 <span class="w-2.5 h-2.5 rounded-full bg-gabon-gold ring-2 ring-gabon-green/30 shrink-0"></span>
               </div>
-            </div>
+            </div></div>
           </div>
         </div>
       </div>
@@ -492,7 +491,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <aside class="lg:col-span-3 bg-ivory rounded-2xl border border-slate-200/80 p-6 space-y-5 reveal">
+          <aside data-seal class="lg:col-span-3 bg-ivory rounded-2xl border border-slate-200/80 p-6 space-y-5 reveal">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-gabon-blueDark">Fil des dépêches</span>
               <span class="w-2 h-2 rounded-full bg-gabon-green"></span>
@@ -800,12 +799,13 @@
   </div>
 
   <div id="reader-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('reader-modal')">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="bg-mist px-7 py-5 flex items-center justify-between border-b border-slate-200">
         <span id="reader-tag" class="text-[10px] font-bold tracking-[0.2em] uppercase text-gabon-greenDark"></span>
         <button type="button" onclick="closeModal('reader-modal')" class="text-muted hover:text-ink text-xl leading-none">&times;</button>
       </div>
-      <div class="p-7 sm:p-9 space-y-5">
+      <div id="reader-body" class="p-7 sm:p-9 space-y-5 min-h-[18rem]">
+        <div id="reader-media" class="hidden"></div>
         <div id="reader-date" class="text-[11px] tracking-[0.16em] uppercase text-muted font-medium"></div>
         <h3 id="reader-title" class="font-serif text-2xl sm:text-3xl text-ink font-medium leading-tight"></h3>
         <p id="reader-summary" class="text-sm sm:text-base text-graphite leading-relaxed"></p>
@@ -877,7 +877,7 @@
 
     <div id="pub-alert-card" class="hidden bg-white rounded-2xl border border-gabon-goldDark/55 shadow-2xl overflow-hidden">
       <div class="h-1 w-full bg-gradient-to-r from-gabon-green via-gabon-gold to-gabon-blue"></div>
-      <div class="p-4 space-y-3">
+      <div data-seal class="p-4 space-y-3">
         <div class="flex items-start justify-between gap-3">
           <div>
             <div id="pub-alert-tag" class="text-[10px] font-bold tracking-[0.18em] uppercase text-gabon-greenDark">Nouvelle publication</div>
@@ -992,6 +992,13 @@
       if (!fallback.src) fallback.src = buildInstitutionalPortraitDataUrl();
       fallback.classList.remove('hidden');
     }
+
+    // La photo peut échouer avant le chargement de ce script : on revérifie ici.
+    (() => {
+      const photo = document.getElementById('president-portrait-img');
+      photo.addEventListener('load', () => { photo.classList.remove('hidden'); document.getElementById('president-portrait-fallback').classList.add('hidden'); });
+      if (photo.complete && !photo.naturalWidth) handlePortraitFallback(photo);
+    })();
 
     function handlePalaceBannerFallback(imgEl) {
       imgEl.classList.add('hidden');
@@ -1266,6 +1273,7 @@
         document.getElementById('reader-tag').textContent = `${found.type} • ${found.ref}`;
         document.getElementById('reader-date').textContent = found.date;
         document.getElementById('reader-title').textContent = found.title;
+        setReaderMedia(null);
         document.getElementById('reader-summary').textContent = 'Texte officiel publié par la Chancellerie de la Présidence de la République Gabonaise.';
         document.getElementById('reader-modal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -1318,7 +1326,7 @@
                 <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-gabon-blue"></span><span class="text-xs font-bold uppercase tracking-[0.14em] text-gabon-blueDark">Aperçu Facebook • ${current.fbHandle}</span></div>
                 <span class="text-[11px] text-muted">${current.fbPage}</span>
               </div>
-              ${current.fbPosts.map((post) => `<div class="p-4 rounded-xl bg-white border border-slate-200/80 space-y-2"><div class="flex items-center justify-between text-[11px] text-muted"><span class="font-semibold text-ink">${current.name}</span><span>${post.time}</span></div><p class="text-sm text-graphite leading-relaxed">${post.text}</p><div class="flex items-center gap-4 text-[11px] text-muted pt-1"><span>${post.likes} mentions J’aime</span><span>${post.comments} commentaires</span></div></div>`).join('')}
+              ${current.fbPosts.map((post) => `<div class="seal-bg p-4 rounded-xl bg-white border border-slate-200/80 space-y-2">${sealHtml()}<div class="flex items-center justify-between text-[11px] text-muted"><span class="font-semibold text-ink">${current.name}</span><span>${post.time}</span></div><p class="text-sm text-graphite leading-relaxed">${post.text}</p><div class="flex items-center gap-4 text-[11px] text-muted pt-1"><span>${post.likes} mentions J’aime</span><span>${post.comments} commentaires</span></div></div>`).join('')}
             </div>
           </div>
         </div>
@@ -1397,6 +1405,35 @@
       showToast('Lien officiel copié.');
     }
 
+    /* Sceau animé et médias des dépêches */
+    function sealSrc() { return document.getElementById('official-logo').getAttribute('src') || 'rg.webp'; }
+    function sealHtml() { return `<span class="seal-mark" aria-hidden="true"><img src="${sealSrc().replace(/"/g,'&quot;')}" alt=""></span>`; }
+    function addSeal(el, centered) {
+      if (!el || el.querySelector(':scope > .seal-mark')) return;
+      el.classList.add('seal-bg');
+      el.insertAdjacentHTML('afterbegin', sealHtml());
+      if (centered) el.firstElementChild.classList.add('seal-center');
+    }
+    function removeSeal(el) { el.querySelector(':scope > .seal-mark')?.remove(); el.classList.remove('seal-bg'); }
+    function mediaNode(item, inReader) {
+      if (!item.image && !item.video) return null;
+      const m = document.createElement(item.video ? 'video' : 'img');
+      m.src = item.video || item.image;
+      if (item.video) { m.preload = 'metadata'; m.controls = inReader; m.playsInline = true; if (!inReader) m.muted = true; }
+      else m.alt = item.title || '';
+      m.className = inReader ? 'w-full max-h-80 object-contain rounded-xl bg-mist' : 'w-full aspect-video object-cover rounded-xl bg-mist';
+      return m;
+    }
+    function setReaderMedia(item) {
+      const box = document.getElementById('reader-media');
+      const body = document.getElementById('reader-body');
+      box.querySelector('video')?.pause();
+      const m = mediaNode(item || {}, true);
+      box.replaceChildren(...(m ? [m] : []));
+      box.classList.toggle('hidden', !m);
+      if (m) removeSeal(body); else addSeal(body, true);
+    }
+
     function openReaderModal(id) {
       const item = CONTENT[id];
       if (!item) return;
@@ -1405,6 +1442,7 @@
         document.getElementById('reader-date').textContent = item.date;
         document.getElementById('reader-title').textContent = item.title;
         document.getElementById('reader-summary').textContent = item.summary;
+        setReaderMedia(item);
         document.getElementById('reader-modal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       }, 180);
@@ -1425,7 +1463,7 @@
         document.body.style.overflow = 'hidden';
       }, 180);
     }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.body.style.overflow = ''; }
+    function closeModal(id) { if (id === 'reader-modal') document.querySelector('#reader-media video')?.pause(); document.getElementById(id).classList.add('hidden'); document.body.style.overflow = ''; }
     function toggleMobileNav() { document.getElementById('mobile-nav').classList.toggle('hidden'); requestAnimationFrame(updateSiteChromeHeight); }
     function submitContact(e) { e.preventDefault(); closeModal('contact-modal'); e.target.reset(); showToast('Votre demande a été transmise avec succès.'); }
 
@@ -1475,6 +1513,7 @@
       if (Array.isArray(d.PUB_ALERTS)) PUB_ALERTS.splice(0,PUB_ALERTS.length,...d.PUB_ALERTS);
       if (d.settings) {
         if(d.settings.logo) document.getElementById('official-logo').src=d.settings.logo;
+        if(d.settings.portrait) document.getElementById('president-portrait-img').src=d.settings.portrait;
         if(d.settings.brand) document.querySelectorAll('[data-i18n="brand_title"]').forEach(el=>el.textContent=d.settings.brand);
         if(d.settings.subtitle) document.querySelectorAll('[data-i18n="brand_sub"]').forEach(el=>el.textContent=d.settings.subtitle);
         if(d.settings.hero) { const el=document.querySelector('#accueil h1'); if(el) el.textContent=d.settings.hero; }
@@ -1506,9 +1545,11 @@
           card.className='text-left rounded-2xl border border-slate-200 bg-ivory p-6 space-y-3 hover:shadow-lg transition';
           card.innerHTML='<div class="text-xs text-gabon-greenDark font-bold">'+esc(a.tag)+' · '+esc(a.date)+'</div><h3 class="font-serif text-xl">'+esc(a.title)+'</h3><p class="text-sm text-muted">'+esc(a.summary)+'</p><span class="text-xs text-gabon-greenDark">Lire la dépêche →</span>';
           card.onclick=()=>openReaderModal(id); news.appendChild(card);
+          const m=mediaNode(a,false); if(m) card.prepend(m); else addSeal(card,false);
         });
       }
     }
+    document.querySelectorAll('[data-seal]').forEach(el => addSeal(el, false));
     renderPubAlert();
     renderSectors('all');
     renderArchives('all');
