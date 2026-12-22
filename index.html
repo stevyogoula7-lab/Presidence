@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Présidence de la République Gabonaise — Portail Officiel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F9F8',
+            mist: '#EFF4F1',
+            ink: '#10201A',
+            graphite: '#2B3D35',
+            muted: '#5A6D64',
+            gabon: {
+              green: '#009E60',
+              greenDark: '#007346',
+              greenPale: '#E6F5EE',
+              gold: '#FCD116',
+              goldDark: '#C9A227',
+              goldPale: '#FFFBE6',
+              blue: '#3A75C4',
+              blueDark: '#275696',
+              bluePale: '#EBF2FC',
+            },
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --site-chrome-height: 82px;
+    }
+
+    /* Liseré tricolore officiel du Gabon */
+    .gabon-flag-bar {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        #009E60 0%,
+        #009E60 33.333%,
+        #FCD116 33.333%,
+        #FCD116 66.666%,
+        #3A75C4 66.666%,
+        #3A75C4 100%
+      );
+    }
+
+    section[id],
+    footer[id] {
+      scroll-margin-top: calc(var(--site-chrome-height) + 18px);
+    }
+
+    /* Drapeau gabonais défilant en arrière-plan du chargement */
+    @keyframes flagDrift {
+      0% { transform: translateX(-18%) scale(1.06); }
+      50% { transform: translateX(0%) scale(1.1); }
+      100% { transform: translateX(18%) scale(1.06); }
+    }
+    .gabon-flag-drift {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(0, 158, 96, 0.22) 0%,
+          rgba(0, 158, 96, 0.22) 33.333%,
+          rgba(252, 209, 22, 0.24) 33.333%,
+          rgba(252, 209, 22, 0.24) 66.666%,
+          rgba(58, 117, 196, 0.22) 66.666%,
+          rgba(58, 117, 196, 0.22) 100%
+        );
+      animation: flagDrift 14s ease-in-out infinite alternate;
+    }
+
+    /* Anneau tricolore en rotation autour de la carte du Gabon */
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loader-orbit-ring {
+      animation: orbitSpin 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    /* Contour lumineux de la carte du Gabon */
+    @keyframes mapContourDraw {
+      0% { stroke-dashoffset: 620; opacity: 0.55; }
+      65% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.88; }
+    }
+    .gabon-map-path {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 0;
+      animation: mapContourDraw 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.04); }
+    }
+    .hero-zoom {
+      animation: kenBurnsSlow 28s ease-out infinite alternate;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .shine-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%) skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(252, 209, 22, 0.22), transparent);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .shine-card:hover::after {
+      transform: translateX(140%) skewX(-18deg);
+    }
+
+    @keyframes progressPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    .video-playing-dot {
+      animation: progressPulse 1.4s infinite;
+    }
+
+    #scroll-progress {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[dir="rtl"] #scroll-progress {
+      transform-origin: right center;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-enter {
+      animation: panelFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .chancery-lift {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .chancery-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -22px rgba(16, 32, 26, 0.25);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gabon-flag-drift, .loader-orbit-ring, .gabon-map-path,
+      .hero-zoom, .video-playing-dot, .panel-enter { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-ivory text-ink font-sans antialiased selection:bg-gabon-green selection:text-white">
+  <!-- Écran de chargement non-bloquant (toujours refermable au clic et protégé par watchdog) -->
+  <div
+    id="site-preloader"
+    onclick="hidePreloader()"
+    role="status"
+    aria-live="polite"
+    class="hidden opacity-0 fixed inset-0 z-[100] bg-white/95 backdrop-blur-md flex items-center justify-center overflow-hidden transition-opacity duration-300 cursor-pointer"
+    title="Cliquer pour fermer l'écran de chargement"
+  >
+    <div class="pointer-events-none absolute inset-0 gabon-flag-drift opacity-75"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/55 to-white/85"></div>
+
+    <div class="relative z-10 flex flex-col items-center gap-5 px-6 text-center">
+      <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
+        <div
+          class="loader-orbit-ring absolute inset-0 rounded-full border-[3px] border-transparent"
+          style="border-top-color:#009E60;border-right-color:#FCD116;border-bottom-color:#3A75C4;"
+        ></div>
+
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/95 border border-gabon-goldDark/45 shadow-lg flex items-center justify-center p-3.5">
+          <svg viewBox="0 0 120 130" class="w-full h-full" aria-label="Carte du Gabon et emblème de la Présidence">
+            <defs>
+              <linearGradient id="gabonMapFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#009E60" stop-opacity="0.18" />
+                <stop offset="55%" stop-color="#FCD116" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#3A75C4" stop-opacity="0.20" />
+              </linearGradient>
+              <radialGradient id="presidencyHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FCD116" stop-opacity="0.32" />
+                <stop offset="70%" stop-color="#009E60" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#3A75C4" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="62" cy="66" r="34" fill="url(#presidencyHalo)" />
+            <path
+              class="gabon-map-path"
+              d="M44 12 L74 16 L84 27 L98 34 L94 56 L104 75 L96 98 L77 115 L57 118 L43 105 L28 96 L22 76 L28 54 L22 33 L36 22 Z"
+              fill="url(#gabonMapFill)"
+              stroke="#007346"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <g transform="translate(62, 67)">
+              <circle r="21" fill="#FFFFFF" fill-opacity="0.92" stroke="#C9A227" stroke-width="1.6" />
+              <path
+                d="M0 -15 L13 -10 V1.5 C13 9.5 7.2 15 0 18.5 C-7.2 15 -13 9.5 -13 1.5 V-10 Z"
+                fill="#FFFFFF"
+                stroke="#C9A227"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <path d="M-11 -9 H11 V-3.5 H-11 Z" fill="#009E60" fill-opacity="0.88" />
+              <path d="M-11 -3.5 H11 V2.5 H-11 Z" fill="#FCD116" fill-opacity="0.92" />
+              <path d="M-11 2.5 H11 V8.5 C9.5 11.5 5.5 14.5 0 16.8 C-5.5 14.5 -9.5 11.5 -11 8.5 Z" fill="#3A75C4" fill-opacity="0.88" />
+              <path
+                d="M0 -6.4 L1.85 -2.65 L6 -2.05 L3 0.88 L3.71 5.02 L0 3.06 L-3.71 5.02 L-3 0.88 L-6 -2.05 L-1.85 -2.65 Z"
+                fill="#10201A"
+                stroke="#FFFBE6"
+                stroke-width="0.6"
+              />
+            </g>
+            <circle cx="33" cy="54" r="4.8" fill="#FFFBE6" stroke="#C9A227" stroke-width="1.4" />
+            <circle cx="33" cy="54" r="2.1" fill="#009E60" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="font-display text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold text-ink">
+          Présidence de la République Gabonaise
+        </div>
+        <div id="preloader-status" class="text-[11px] tracking-[0.18em] uppercase text-gabon-blueDark font-semibold">
+          Chargement du portail officiel…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liseré tricolore officiel du Gabon -->
+  <div class="gabon-flag-bar fixed top-0 inset-x-0 z-50"></div>
+  <div id="scroll-progress" class="fixed top-0 inset-x-0 h-[5px] z-50 pointer-events-none bg-gradient-to-r from-gabon-green via-gabon-gold to-gabon-blue opacity-90"></div>
+
+  <!-- En-tête fixe unique (sans bandeau supérieur ni croix) -->
+  <div id="site-chrome" class="fixed top-[5px] inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+    <header id="main-header">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 min-h-[4.75rem] py-2 flex items-center justify-between gap-4">
+        <a href="#accueil" onclick="transitionToSection('#accueil', 'Accueil')" class="flex items-center gap-3 group min-w-0">
+          <img id="official-logo" src="rg.webp" alt="Sceau de la République gabonaise" class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0" />
+          <div class="min-w-0">
+            <div class="font-display text-xs sm:text-sm tracking-[0.14em] font-semibold text-ink leading-tight" data-i18n="brand_title">
+              Présidence de la République Gabonaise
+            </div>
+            <div class="text-[9px] tracking-[0.22em] text-gabon-blueDark font-semibold uppercase truncate" data-i18n="brand_sub">
+              Portail Officiel • presidence.ga
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-[11px] font-semibold tracking-[0.15em] uppercase text-graphite shrink-0">
+          <a href="#accueil" onclick="transitionToSection('#accueil', 'Accueil')" class="hover:text-gabon-green transition" data-i18n="nav_home">Accueil</a>
+          <a href="#actualites" onclick="transitionToSection('#actualites', 'Actualités')" class="hover:text-gabon-green transition" data-i18n="nav_news">Actualités</a>
+          <a href="#ministeres" onclick="transitionToSection('#ministeres', 'Ministres')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gabon-greenPale text-gabon-greenDark border border-gabon-green/30 hover:bg-gabon-green hover:text-white transition" data-i18n="nav_ministries">Ministres</a>
+          <a href="#investir" onclick="transitionToSection('#investir', 'Investir')" class="hover:text-gabon-green transition" data-i18n="nav_invest">Investir</a>
+          <a href="#videos" onclick="transitionToSection('#videos', 'WebTV')" class="hover:text-gabon-green transition" data-i18n="nav_videos">WebTV</a>
+          <a href="#textes" onclick="transitionToSection('#textes', 'Textes')" class="hover:text-gabon-green transition" data-i18n="nav_texts">Textes</a>
+          <a href="#ecrire" onclick="event.preventDefault(); openContactModal();" class="hover:text-gabon-green transition" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 relative shrink-0">
+          <button
+            type="button"
+            onclick="openVisitorInfoModal()"
+            title="1 visiteur unique = 1 comptage par jour"
+            class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ivory hover:bg-white border border-slate-200 text-[11px] text-graphite transition"
+          >
+            <span class="w-2 h-2 rounded-full bg-gabon-green"></span>
+            <span id="header-unique-visitors" class="font-mono font-semibold text-ink">1</span>
+          </button>
+
+          <div class="flex items-center bg-ivory border border-slate-200 rounded-full text-[11px] font-semibold relative">
+            <button id="btn-fr" type="button" onclick="switchLang('fr')" class="px-3 py-1.5 rounded-s-full bg-gabon-green text-white transition">FR</button>
+            <button id="btn-en" type="button" onclick="switchLang('en')" class="px-3 py-1.5 text-graphite hover:text-ink transition">EN</button>
+            <button id="btn-more-lang" type="button" onclick="toggleLangMenu(event)" aria-expanded="false" class="px-2.5 py-1.5 rounded-e-full text-gabon-blueDark hover:bg-gabon-bluePale flex items-center gap-1 border-s border-slate-200 transition" title="Plus de langues">
+              <svg class="w-3.5 h-3.5 text-gabon-goldDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a15.3 15.3 0 014 9 15.3 15.3 0 01-4 9 15.3 15.3 0 01-4-9 15.3 15.3 0 014-9z" />
+              </svg>
+              <span id="lang-more-label" class="text-[10px] tracking-wider uppercase">Plus</span>
+            </button>
+
+            <div id="lang-menu" class="hidden absolute end-0 top-11 w-52 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 z-50">
+              <div class="px-3.5 py-1.5 text-[9px] tracking-[0.2em] uppercase text-muted border-b border-slate-100">Langues internationales</div>
+              <button type="button" onclick="switchLang('ar')" class="w-full px-3.5 py-2 text-start text-xs hover:bg-mist flex items-center justify-between"><span>العربية</span><span class="text-[10px] text-muted">AR</span></button>
+              <button type="button" onclick="switchLang('es')" class="w-full px-3.5 py-2 text-start text-xs hover:bg-mist flex items-center justify-between"><span>Español</span><span class="text-[10px] text-muted">ES</span></button>
+              <button type="button" onclick="switchLang('pt')" class="w-full px-3.5 py-2 text-start text-xs hover:bg-mist flex items-center justify-between"><span>Português</span><span class="text-[10px] text-muted">PT</span></button>
+              <button type="button" onclick="switchLang('zh')" class="w-full px-3.5 py-2 text-start text-xs hover:bg-mist flex items-center justify-between"><span>中文</span><span class="text-[10px] text-muted">ZH</span></button>
+              <button type="button" onclick="switchLang('de')" class="w-full px-3.5 py-2 text-start text-xs hover:bg-mist flex items-center justify-between"><span>Deutsch</span><span class="text-[10px] text-muted">DE</span></button>
+              <button type="button" onclick="switchLang('it')" class="w-full px-3.5 py-2 text-start text-xs hover:bg-mist flex items-center justify-between"><span>Italiano</span><span class="text-[10px] text-muted">IT</span></button>
+            </div>
+          </div>
+
+          <button type="button" onclick="openSearchModal()" aria-label="Rechercher" class="p-2.5 rounded-full bg-ivory border border-slate-200 text-ink hover:border-gabon-green hover:text-gabon-green transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="toggleMobileNav()" aria-label="Menu" class="lg:hidden p-2.5 rounded-full bg-ivory border border-slate-200 text-ink">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-200 px-5 py-4 space-y-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-ink">
+        <a href="#accueil" onclick="toggleMobileNav(); transitionToSection('#accueil', 'Accueil');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_home">Accueil</a>
+        <a href="#actualites" onclick="toggleMobileNav(); transitionToSection('#actualites', 'Actualités');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_news">Actualités</a>
+        <a href="#ministeres" onclick="toggleMobileNav(); transitionToSection('#ministeres', 'Ministres');" class="block py-2 px-3 rounded-xl bg-gabon-greenPale text-gabon-greenDark font-bold" data-i18n="nav_ministries">Ministres</a>
+        <a href="#investir" onclick="toggleMobileNav(); transitionToSection('#investir', 'Investir');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_invest">Investir</a>
+        <a href="#videos" onclick="toggleMobileNav(); transitionToSection('#videos', 'WebTV');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_videos">WebTV</a>
+        <a href="#textes" onclick="toggleMobileNav(); transitionToSection('#textes', 'Textes');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_texts">Textes</a>
+        <button type="button" onclick="toggleMobileNav(); openContactModal();" class="block py-1.5 hover:text-gabon-green uppercase text-start w-full" data-i18n="nav_contact">Contact</button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Contenu principal -->
+  <main style="padding-top: var(--site-chrome-height);">
+    <!-- Bannière architecturale Palais Rénovation -->
+    <div class="relative bg-mist border-b border-slate-200/80 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-5 sm:pt-6 pb-2">
+        <div class="relative h-36 sm:h-48 lg:h-56 rounded-3xl overflow-hidden border border-gabon-goldDark/35 bg-gradient-to-r from-gabon-greenPale via-white to-gabon-bluePale shadow-sm">
+          <img
+            src="https://www.rfi.fr/fr/afrique/20250123-gabon-le-premier-tour-de-l-%C3%A9lection-pr%C3%A9sidentielle-fix%C3%A9-au-12-avril/?auto=format&fit=crop&w=2000&q=80"
+            onerror="handlePalaceBannerFallback(this)"
+            alt="Façade architecturale du Palais Rénovation — Libreville"
+            class="hero-zoom w-full h-full object-cover object-center opacity-75"
+          />
+          <svg id="palace-banner-fallback" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" class="hidden absolute inset-0 w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="palaceSky" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#E6F5EE" />
+                <stop offset="50%" stop-color="#FFFBE6" />
+                <stop offset="100%" stop-color="#EBF2FC" />
+              </linearGradient>
+            </defs>
+            <rect width="1440" height="280" fill="url(#palaceSky)" />
+            <path d="M180 280V145h1080v135H180z" fill="#FFFFFF" stroke="#C9A227" stroke-width="2" />
+            <path d="M540 145l180-78 180 78H540z" fill="#009E60" fill-opacity="0.16" stroke="#007346" stroke-width="2" />
+            <g fill="#275696" fill-opacity="0.18">
+              <rect x="240" y="165" width="28" height="115" rx="4" />
+              <rect x="310" y="165" width="28" height="115" rx="4" />
+              <rect x="380" y="165" width="28" height="115" rx="4" />
+              <rect x="1032" y="165" width="28" height="115" rx="4" />
+              <rect x="1102" y="165" width="28" height="115" rx="4" />
+              <rect x="1172" y="165" width="28" height="115" rx="4" />
+            </g>
+            <rect x="650" y="175" width="140" height="105" rx="8" fill="#FCD116" fill-opacity="0.28" stroke="#C9A227" stroke-width="2" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/92 via-white/70 to-white/35"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/85 to-transparent"></div>
+          <div class="relative z-10 h-full px-6 sm:px-9 flex flex-col sm:flex-row sm:items-end justify-between pb-5 sm:pb-6 gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.24em] uppercase text-gabon-greenDark">
+                <span class="w-5 h-[2px] bg-gabon-gold"></span>
+                <span data-i18n="hero_eyebrow">Palais Rénovation • Libreville</span>
+              </div>
+              <div class="font-display text-lg sm:text-2xl font-semibold tracking-[0.12em] text-ink">
+                Édifice de la Présidence de la République
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-[10px] font-semibold tracking-[0.16em] uppercase text-gabon-blueDark w-fit">
+              <span class="w-2 h-2 rounded-full bg-gabon-green"></span>
+              <span>Siège des Institutions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Chancellerie + Portrait officiel fixe -->
+    <section id="accueil" class="relative overflow-hidden bg-gradient-to-br from-white via-gabon-greenPale/35 to-gabon-bluePale/40 border-b border-slate-200/80">
+      <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase text-gabon-greenDark font-semibold">
+              <span class="w-9 h-[2px] bg-gabon-gold"></span>
+              <span data-i18n="hero_eyebrow">Palais Rénovation • Libreville</span>
+            </div>
+            <div class="font-display text-sm sm:text-base tracking-[0.2em] uppercase text-gabon-blueDark font-semibold" data-i18n="brand_title">
+              Présidence de la République Gabonaise
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[58px] text-ink font-semibold tracking-tight leading-[1.08]" data-i18n="hero_title">
+              Un Gabon ouvert,<br />souverain et durable.
+            </h1>
+            <p class="text-base sm:text-lg text-graphite/90 font-light max-w-xl leading-relaxed" data-i18n="hero_sub">
+              Portail officiel de la Présidence de la République Gabonaise — Dépêches d'État, attractivité économique et transparence institutionnelle.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <a href="#investir" onclick="transitionToSection('#investir', 'Investir au Gabon')" class="shine-card inline-flex items-center gap-3 px-7 py-4 rounded-full bg-gabon-green hover:bg-gabon-greenDark text-white text-xs font-semibold tracking-[0.16em] uppercase transition shadow-sm">
+                <span data-i18n="hero_cta_1">Investir au Gabon</span>
+                <span>→</span>
+              </a>
+              <button type="button" onclick="openVideoModal('v-hero')" class="shine-card inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-white hover:bg-gabon-goldPale border border-gabon-goldDark/50 text-ink text-xs font-semibold tracking-[0.16em] uppercase transition">
+                <svg class="w-3.5 h-3.5 text-gabon-blue" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span data-i18n="hero_cta_2">Voir la dernière allocution</span>
+              </button>
+              <button type="button" onclick="openVisitorInfoModal()" class="inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-ivory hover:bg-white border border-slate-200 text-xs text-graphite transition">
+                <span class="w-2 h-2 rounded-full bg-gabon-green"></span>
+                <span class="uppercase tracking-[0.14em] text-[10px] font-bold text-gabon-greenDark">Visiteurs / jour</span>
+                <span id="hero-unique-visitors" class="font-mono font-semibold text-ink">1</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[420px] rounded-3xl bg-white border border-gabon-goldDark/40 shadow-lg overflow-hidden">
+              <div class="h-1.5 w-full flex">
+                <span class="flex-1 bg-gabon-green"></span>
+                <span class="flex-1 bg-gabon-gold"></span>
+                <span class="flex-1 bg-gabon-blue"></span>
+              </div>
+              <div class="aspect-[4/5] relative bg-gradient-to-b from-gabon-greenPale/50 via-ivory to-white">
+                <img
+                  id="president-portrait-img"
+                  src="ARE.jpeg"
+                  alt="Portrait officiel — Brice Clotaire Oligui Nguema, Président de la République"
+                  class="w-full h-full object-cover object-top select-none"
+                  onerror="handlePortraitFallback(this)"
+                />
+                <img
+                  id="president-portrait-fallback"
+                  alt="Portrait institutionnel de secours"
+                  class="hidden w-full h-full object-cover object-top select-none"
+                />
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/80 to-transparent"></div>
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white/50 to-transparent"></div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white/50 to-transparent"></div>
+              </div>
+              <div class="relative px-6 py-4 bg-white border-t border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[10px] tracking-[0.2em] uppercase text-gabon-greenDark font-bold">Chef de l'État</div>
+                  <div class="font-serif text-lg text-ink font-medium">Brice Clotaire Oligui Nguema</div>
+                </div>
+                <span class="w-2.5 h-2.5 rounded-full bg-gabon-gold ring-2 ring-gabon-green/30 shrink-0"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actualités -->
+    <section id="actualites" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[11px] tracking-[0.26em] uppercase text-gabon-greenDark font-semibold mb-2">
+              <span class="w-5 h-[2px] bg-gabon-gold"></span>
+              <span>Actualité officielle</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl text-ink font-semibold tracking-tight">À la Une</h2>
+          </div>
+          <a href="#textes" onclick="transitionToSection('#textes', 'Textes Officiels')" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-gabon-blueDark hover:text-gabon-green transition">
+            <span>Toutes les dépêches</span><span>→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <aside class="lg:col-span-3 bg-ivory rounded-2xl border border-slate-200/80 p-6 space-y-5 reveal">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-gabon-blueDark">Fil des dépêches</span>
+              <span class="w-2 h-2 rounded-full bg-gabon-green"></span>
+            </div>
+            <ul class="divide-y divide-slate-200/70 text-sm">
+              <li class="py-3.5 first:pt-0 cursor-pointer group" onclick="openReaderModal('woleu-ntem')">
+                <div class="text-[10px] font-semibold tracking-[0.16em] uppercase text-gabon-greenDark">Décembre 2026</div>
+                <div class="font-serif text-base text-ink group-hover:text-gabon-green transition mt-1 leading-snug">Tournée Woleu-Ntem : routes, agriculture et « Noël Ensemble »</div>
+              </li>
+              <li class="py-3.5 cursor-pointer group" onclick="openReaderModal('oyem')">
+                <div class="text-[10px] font-semibold tracking-[0.16em] uppercase text-gabon-goldDark">15–21 Déc. 2026</div>
+                <div class="font-serif text-base text-ink group-hover:text-gabon-green transition mt-1 leading-snug">Grand Minkong et plan décennal du gaz pour l'industrie</div>
+              </li>
+              <li class="py-3.5 last:pb-0 cursor-pointer group" onclick="openReaderModal('cm-dec')">
+                <div class="text-[10px] font-semibold tracking-[0.16em] uppercase text-gabon-blueDark">15 Déc. 2026</div>
+                <div class="font-serif text-base text-ink group-hover:text-gabon-green transition mt-1 leading-snug">Conseil des ministres : transports nautiques et réformes</div>
+              </li>
+            </ul>
+          </aside>
+
+          <article onclick="openReaderModal('woleu-ntem')" class="shine-card reveal lg:col-span-5 group cursor-pointer space-y-4">
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-mist border border-slate-200/60">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" alt="Territoires du Woleu-Ntem" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 text-[11px] tracking-[0.16em] uppercase">
+                <span class="px-2.5 py-0.5 rounded-full bg-gabon-greenPale text-gabon-greenDark font-semibold">Territoires</span>
+                <span class="text-muted">Décembre 2026</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink font-medium leading-snug group-hover:text-gabon-green transition">
+                Woleu-Ntem : agriculture, industrie, routes et « Noël Ensemble »
+              </h3>
+            </div>
+          </article>
+
+          <div class="lg:col-span-4 flex flex-col gap-6">
+            <article onclick="openReaderModal('oyem')" class="shine-card reveal group cursor-pointer space-y-3">
+              <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-mist border border-slate-200/60">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80" alt="Souveraineté alimentaire et gaz" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 text-[10px] tracking-[0.16em] uppercase">
+                  <span class="text-gabon-goldDark font-bold">Économie &amp; Gaz</span>
+                  <span class="text-muted">• 15–21 Déc.</span>
+                </div>
+                <h3 class="font-serif text-xl text-ink font-medium leading-snug group-hover:text-gabon-green transition">
+                  Grand Minkong et plan décennal du gaz pour l'industrie
+                </h3>
+              </div>
+            </article>
+
+            <article onclick="openReaderModal('cm-dec')" class="shine-card reveal group cursor-pointer space-y-3 pt-5 border-t border-slate-200/70">
+              <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-mist border border-slate-200/60">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80" alt="Conseil des ministres" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 text-[10px] tracking-[0.16em] uppercase">
+                  <span class="text-gabon-blueDark font-bold">Institution</span>
+                  <span class="text-muted">• 15 Déc.</span>
+                </div>
+                <h3 class="font-serif text-xl text-ink font-medium leading-snug group-hover:text-gabon-green transition">
+                  Conseil des ministres : transports nautiques et réformes
+                </h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ministres -->
+    <section id="ministeres" class="py-20 lg:py-28 bg-ivory border-t border-slate-200/80">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+          <div class="max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2.5 text-[11px] tracking-[0.26em] uppercase text-gabon-greenDark font-semibold">
+              <span class="w-6 h-[2px] bg-gabon-gold"></span>
+              <span>Gouvernement &amp; Pages Officielles</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl text-ink font-semibold tracking-tight">Ministres</h2>
+            <p class="text-sm sm:text-base text-muted font-light leading-relaxed">
+              Sélectionnez un ministère en un clic pour consulter ses activités récentes, ses textes liés et l'aperçu synchronisé de sa page Facebook officielle.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="syncFacebookMinistries()" class="shine-card chancery-lift inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gabon-blue hover:bg-gabon-blueDark text-white text-xs font-semibold tracking-[0.12em] uppercase transition shadow-sm">
+              <span id="fb-sync-dot" class="w-2 h-2 rounded-full bg-gabon-gold"></span>
+              <span id="fb-sync-label">Synchroniser le flux</span>
+            </button>
+            <span id="fb-last-sync" class="text-xs text-muted">Diffusion continue</span>
+          </div>
+        </div>
+
+        <div id="ministries-quick-pills" class="flex flex-wrap gap-2 mb-8 reveal"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+          <div id="ministries-list" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
+          <div id="ministry-detail" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investir au Gabon -->
+    <section id="investir" class="py-20 lg:py-28 bg-white border-y border-slate-200/80">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 text-[11px] tracking-[0.26em] uppercase text-gabon-greenDark font-semibold">
+              <span class="w-5 h-[2px] bg-gabon-gold"></span>
+              <span>Attractivité &amp; Partenariats</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl text-ink font-semibold tracking-tight">Investir au Gabon</h2>
+          </div>
+          <button type="button" onclick="openContactModal('investisseur')" class="shine-card chancery-lift inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gabon-green hover:bg-gabon-greenDark text-white text-xs font-semibold tracking-[0.14em] uppercase transition w-fit">
+            Guichet Unique — ANPI-Gabon
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-8 reveal" id="sector-tabs">
+          <button type="button" onclick="filterSectors('all')" data-sector="all" class="sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-ink text-white transition">Tous les secteurs</button>
+          <button type="button" onclick="filterSectors('energie')" data-sector="energie" class="sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Énergie</button>
+          <button type="button" onclick="filterSectors('bois')" data-sector="bois" class="sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Bois &amp; Forêt</button>
+          <button type="button" onclick="filterSectors('mines')" data-sector="mines" class="sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Mines</button>
+          <button type="button" onclick="filterSectors('agro')" data-sector="agro" class="sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Agro-industrie</button>
+          <button type="button" onclick="filterSectors('tourisme')" data-sector="tourisme" class="sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Tourisme &amp; Tech</button>
+        </div>
+
+        <div id="sectors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal"></div>
+      </div>
+    </section>
+
+    <!-- WebTV -->
+    <section id="videos" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[11px] tracking-[0.26em] uppercase text-gabon-greenDark font-semibold mb-2">
+              <span class="w-5 h-[2px] bg-gabon-blue"></span>
+              <span>Médiathèque officielle</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl text-ink font-semibold tracking-tight">La Présidence en Vidéo</h2>
+          </div>
+          <span class="text-xs font-semibold tracking-[0.14em] uppercase text-gabon-blueDark">WebTV • HD</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div onclick="openVideoModal('v-hero')" class="reveal lg:col-span-8 group cursor-pointer relative rounded-2xl overflow-hidden aspect-[16/9] bg-mist shadow-sm">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80" alt="Allocution présidentielle" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-full bg-white/95 border-2 border-gabon-gold flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-7 h-7 text-gabon-green ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full bg-gabon-gold text-ink text-[10px] font-bold tracking-[0.18em] uppercase">Allocution • Vedette</span>
+                <h3 class="font-serif text-xl sm:text-3xl text-white font-medium">Cap sur la transformation locale et l'emploi 2027</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-ink/80 text-white text-xs font-mono w-fit">14:28</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col justify-between gap-5">
+            <div onclick="openVideoModal('v-nkok')" class="reveal group cursor-pointer flex gap-4 items-center p-3 rounded-2xl bg-mist/70 hover:bg-mist border border-transparent hover:border-slate-200 transition">
+              <div class="relative w-36 h-24 rounded-xl overflow-hidden shrink-0 bg-ivory">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Zone Économique de Nkok" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-ink/85 text-white text-[10px] font-mono">04:15</span>
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] tracking-[0.16em] uppercase text-gabon-greenDark font-semibold">Industrie • 19 Déc.</div>
+                <h4 class="font-serif text-sm sm:text-base text-ink font-medium leading-snug group-hover:text-gabon-green transition">Immersion dans la Zone Économique de Nkok</h4>
+              </div>
+            </div>
+            <div onclick="openVideoModal('v-diplomatie')" class="reveal group cursor-pointer flex gap-4 items-center p-3 rounded-2xl bg-mist/70 hover:bg-mist border border-transparent hover:border-slate-200 transition">
+              <div class="relative w-36 h-24 rounded-xl overflow-hidden shrink-0 bg-ivory">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Forum biodiversité" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-ink/85 text-white text-[10px] font-mono">06:42</span>
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] tracking-[0.16em] uppercase text-gabon-blueDark font-semibold">Diplomatie • 15 Déc.</div>
+                <h4 class="font-serif text-sm sm:text-base text-ink font-medium leading-snug group-hover:text-gabon-green transition">Forum international sur la biodiversité</h4>
+              </div>
+            </div>
+            <div onclick="openVideoModal('v-route')" class="reveal group cursor-pointer flex gap-4 items-center p-3 rounded-2xl bg-mist/70 hover:bg-mist border border-transparent hover:border-slate-200 transition">
+              <div class="relative w-36 h-24 rounded-xl overflow-hidden shrink-0 bg-ivory">
+                <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=600&q=80" alt="Infrastructures routières" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-ink/85 text-white text-[10px] font-mono">03:50</span>
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] tracking-[0.16em] uppercase text-gabon-goldDark font-semibold">Travaux • 11 Déc.</div>
+                <h4 class="font-serif text-sm sm:text-base text-ink font-medium leading-snug group-hover:text-gabon-green transition">Avancement des axes routiers nationaux</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Textes Officiels -->
+    <section id="textes" class="py-20 lg:py-28 bg-ivory border-t border-slate-200/80">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="text-[11px] tracking-[0.26em] uppercase text-gabon-greenDark font-semibold mb-2">Transparence &amp; Archives</div>
+            <h2 class="font-display text-3xl sm:text-5xl text-ink font-semibold tracking-tight">Textes Officiels</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterArchives('all')" data-filter="all" class="archive-tab px-4 py-2 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-ink text-white transition">Tout</button>
+            <button type="button" onclick="filterArchives('Conseil des ministres')" data-filter="Conseil des ministres" class="archive-tab px-4 py-2 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Conseils des ministres</button>
+            <button type="button" onclick="filterArchives('Discours')" data-filter="Discours" class="archive-tab px-4 py-2 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Discours</button>
+            <button type="button" onclick="filterArchives('Décret')" data-filter="Décret" class="archive-tab px-4 py-2 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition">Décrets</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 px-6 sm:px-8 overflow-x-auto reveal">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[10px] tracking-[0.2em] uppercase text-muted border-b border-slate-200">
+                <th class="py-5 pr-4 font-semibold">Date</th>
+                <th class="py-5 px-4 font-semibold">Référence</th>
+                <th class="py-5 px-4 font-semibold">Intitulé officiel</th>
+                <th class="py-5 pl-4 font-semibold text-right">Document</th>
+              </tr>
+            </thead>
+            <tbody id="archive-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="ecrire" class="bg-mist border-t border-slate-200">
+    <div class="gabon-flag-bar"></div>
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-display text-sm sm:text-base tracking-[0.18em] font-semibold text-ink">PRÉSIDENCE DE LA RÉPUBLIQUE GABONAISE</div>
+          <div class="text-[10px] tracking-[0.24em] text-gabon-blueDark font-semibold uppercase">Palais Rénovation • Libreville, Gabon</div>
+          <p class="text-xs text-gabon-greenDark font-semibold tracking-[0.2em] uppercase pt-2">Union • Travail • Justice</p>
+        </div>
+        <div class="md:col-span-3 space-y-2.5 text-xs tracking-[0.14em] uppercase text-graphite">
+          <div class="text-gabon-greenDark font-bold mb-3">Navigation</div>
+          <a href="#actualites" onclick="transitionToSection('#actualites', 'Actualités')" class="block hover:text-gabon-green transition">Actualités</a>
+          <a href="#ministeres" onclick="transitionToSection('#ministeres', 'Ministres')" class="block hover:text-gabon-green transition">Ministres</a>
+          <a href="#investir" onclick="transitionToSection('#investir', 'Investir au Gabon')" class="block hover:text-gabon-green transition">Investir au Gabon</a>
+          <a href="#videos" onclick="transitionToSection('#videos', 'WebTV')" class="block hover:text-gabon-green transition">WebTV &amp; Vidéos</a>
+          <a href="#textes" onclick="transitionToSection('#textes', 'Textes Officiels')" class="block hover:text-gabon-green transition">Textes Officiels</a>
+        </div>
+        <div class="md:col-span-4 space-y-4">
+          <div class="text-xs tracking-[0.14em] uppercase text-gabon-blueDark font-bold">Relation Citoyenne &amp; Investisseurs</div>
+          <p class="text-sm text-muted font-light">Une question institutionnelle ou un projet d'investissement au Gabon ?</p>
+          <button type="button" onclick="openContactModal()" class="px-6 py-3 rounded-full bg-gabon-green hover:bg-gabon-greenDark text-white text-xs font-semibold tracking-[0.14em] uppercase transition">
+            Contact — Écrire au Président
+          </button>
+        </div>
+      </div>
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-muted">
+        <div>© 2026 Présidence de la République Gabonaise — Tous droits réservés.</div>
+        <div class="flex flex-wrap items-center gap-6">
+          <button type="button" onclick="openVisitorInfoModal()" class="hover:text-ink transition">
+            Visiteurs uniques aujourd'hui : <strong id="footer-unique-visitors" class="font-mono text-ink">1</strong>
+          </button>
+          <a href="#" onclick="showToast('Mentions légales'); return false;" class="hover:text-ink transition">Mentions légales</a>
+          <a href="#" onclick="showToast('Accessibilité numérique'); return false;" class="hover:text-ink transition">Accessibilité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modales -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeVideoModal()">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="relative aspect-[16/9] bg-ink overflow-hidden">
+        <img id="vm-poster" src="" alt="Aperçu vidéo" class="w-full h-full object-cover opacity-85" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-ink/40"></div>
+        <div class="absolute top-0 inset-x-0 p-4 flex items-center justify-between">
+          <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 text-ink text-[10px] font-bold tracking-[0.16em] uppercase">
+            <span class="w-2 h-2 rounded-full bg-gabon-green video-playing-dot"></span>
+            <span>WebTV Officielle</span>
+          </div>
+          <button type="button" onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-white/95 text-ink hover:bg-white flex items-center justify-center text-lg leading-none">&times;</button>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <button type="button" id="vm-play-btn" onclick="toggleSimPlay()" class="w-10 h-10 rounded-full bg-white text-gabon-green flex items-center justify-center shadow hover:scale-105 transition">
+              <svg id="vm-icon-play" class="w-4 h-4 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="vm-icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <div class="flex-1 h-1.5 rounded-full bg-white/30 overflow-hidden">
+              <div id="vm-progress" class="h-full bg-gabon-gold w-0 transition-all duration-300"></div>
+            </div>
+            <span id="vm-time" class="text-xs font-mono text-white">00:00 / 14:28</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div id="vm-category" class="text-[10px] tracking-[0.18em] uppercase text-gabon-blueDark font-bold"></div>
+          <h3 id="vm-title" class="font-serif text-xl sm:text-2xl text-ink font-medium mt-1"></h3>
+        </div>
+        <button type="button" onclick="copyShareLink()" class="px-5 py-2.5 rounded-full border border-slate-200 hover:border-gabon-green text-xs font-semibold text-ink hover:text-gabon-green transition shrink-0">Partager</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reader-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('reader-modal')">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="bg-mist px-7 py-5 flex items-center justify-between border-b border-slate-200">
+        <span id="reader-tag" class="text-[10px] font-bold tracking-[0.2em] uppercase text-gabon-greenDark"></span>
+        <button type="button" onclick="closeModal('reader-modal')" class="text-muted hover:text-ink text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-7 sm:p-9 space-y-5">
+        <div id="reader-date" class="text-[11px] tracking-[0.16em] uppercase text-muted font-medium"></div>
+        <h3 id="reader-title" class="font-serif text-2xl sm:text-3xl text-ink font-medium leading-tight"></h3>
+        <p id="reader-summary" class="text-sm sm:text-base text-graphite leading-relaxed"></p>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <button type="button" onclick="showToast('Téléchargement du document officiel en cours.')" class="px-5 py-2.5 rounded-full bg-gabon-green hover:bg-gabon-greenDark text-white text-xs font-semibold tracking-[0.14em] uppercase transition">Télécharger le PDF</button>
+          <button type="button" onclick="closeModal('reader-modal')" class="text-xs font-semibold text-muted hover:text-ink">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="search-modal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-md flex items-start justify-center pt-24 p-4" onclick="if(event.target===this) closeModal('search-modal')">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] tracking-[0.2em] uppercase text-gabon-greenDark font-bold">Recherche rapide</span>
+        <button type="button" onclick="closeModal('search-modal')" class="text-muted hover:text-ink text-xl">&times;</button>
+      </div>
+      <input id="global-search" type="text" oninput="quickSearch(this.value)" placeholder="Rechercher un décret, discours, ministère..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-gabon-green" />
+      <div id="search-results" class="divide-y divide-slate-100 max-h-64 overflow-y-auto text-sm"></div>
+    </div>
+  </div>
+
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('contact-modal')">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <h3 id="contact-modal-title" class="font-serif text-2xl text-ink font-medium">Écrire au Président</h3>
+        <button type="button" onclick="closeModal('contact-modal')" class="text-muted hover:text-ink text-xl">&times;</button>
+      </div>
+      <form onsubmit="submitContact(event)" class="space-y-4">
+        <input type="text" required placeholder="Nom complet / Organisation" class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-gabon-green" />
+        <input type="email" required placeholder="Adresse électronique" class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-gabon-green" />
+        <textarea rows="4" required placeholder="Objet de votre message..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-slate-200 text-sm focus:outline-none focus:border-gabon-green"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-gabon-green hover:bg-gabon-greenDark text-white text-xs font-semibold tracking-[0.16em] uppercase transition">Transmettre</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="visitor-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('visitor-modal')">
+    <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-serif text-xl text-ink font-medium">Visiteurs uniques du jour</h3>
+        <button type="button" onclick="closeModal('visitor-modal')" class="text-muted hover:text-ink text-xl">&times;</button>
+      </div>
+      <div class="p-4 rounded-2xl bg-ivory border border-slate-200 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-gabon-greenDark">Date</div>
+          <div id="visitor-date-label" class="font-mono text-sm text-ink mt-0.5"></div>
+        </div>
+        <div id="modal-unique-visitors" class="font-mono text-3xl font-semibold text-ink">1</div>
+      </div>
+      <p class="text-xs text-graphite leading-relaxed">
+        Méthodologie : chaque visiteur est comptabilisé une seule fois par jour civil (clé <code>YYYY-MM-DD</code> dans le navigateur). Une déduplication multi-appareils ou par adresse IP nécessite un comptage côté serveur.
+      </p>
+      <button type="button" onclick="closeModal('visitor-modal')" class="w-full py-2.5 rounded-full bg-ink text-white text-xs font-semibold uppercase tracking-[0.14em]">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Alerte discrète nouvelle publication (bas à droite) -->
+  <div id="pub-alert-pill" class="fixed bottom-5 right-5 z-40 max-w-sm w-[calc(100vw-2.5rem)] sm:w-auto">
+    <div id="pub-alert-compact" class="flex items-center gap-2.5 bg-white/95 backdrop-blur-md border border-gabon-goldDark/55 rounded-full px-4 py-2.5 shadow-lg">
+      <span class="w-2 h-2 rounded-full bg-gabon-green video-playing-dot shrink-0"></span>
+      <button type="button" onclick="togglePubAlertExpanded(true)" class="text-left text-xs font-medium text-ink hover:text-gabon-green transition truncate">
+        <span class="font-bold text-gabon-greenDark uppercase tracking-[0.12em] text-[10px] mr-1.5">Nouveau</span>
+        <span id="pub-alert-short">Conseil des ministres</span>
+      </button>
+      <button type="button" onclick="cyclePubAlert()" title="Publication suivante" class="px-2 py-0.5 rounded-full bg-ivory hover:bg-gabon-goldPale text-[10px] font-mono text-gabon-blueDark border border-slate-200 transition">Suiv.</button>
+      <button type="button" onclick="dismissPubAlert()" aria-label="Masquer l'alerte" class="text-muted hover:text-ink text-sm leading-none px-1">&times;</button>
+    </div>
+
+    <div id="pub-alert-card" class="hidden bg-white rounded-2xl border border-gabon-goldDark/55 shadow-2xl overflow-hidden">
+      <div class="h-1 w-full bg-gradient-to-r from-gabon-green via-gabon-gold to-gabon-blue"></div>
+      <div class="p-4 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div id="pub-alert-tag" class="text-[10px] font-bold tracking-[0.18em] uppercase text-gabon-greenDark">Nouvelle publication</div>
+            <div id="pub-alert-title" class="font-serif text-sm text-ink font-medium leading-snug mt-0.5"></div>
+          </div>
+          <button type="button" onclick="dismissPubAlert()" aria-label="Fermer" class="text-muted hover:text-ink text-base leading-none">&times;</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openCurrentPubAlert()" class="px-3.5 py-1.5 rounded-full bg-gabon-green hover:bg-gabon-greenDark text-white text-[11px] font-semibold transition">Lire</button>
+            <button type="button" onclick="cyclePubAlert()" class="px-3 py-1.5 rounded-full bg-ivory hover:bg-mist border border-slate-200 text-[11px] font-semibold text-graphite transition">Autre annonce</button>
+          </div>
+          <button type="button" onclick="togglePubAlertExpanded(false)" class="text-[11px] text-muted hover:text-ink">Réduire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 right-5 z-50 bg-white text-ink px-5 py-3.5 rounded-full border border-gabon-goldDark/60 shadow-xl text-xs font-medium tracking-wide flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-gabon-green"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    /* Préchargeur anti-blocage : jamais bloquant au premier rendu, watchdog strict */
+    let preloaderHideTimer = null;
+    let preloaderSafetyTimer = null;
+
+    function hidePreloader() {
+      const el = document.getElementById('site-preloader');
+      if (!el) return;
+      clearTimeout(preloaderSafetyTimer);
+      el.classList.add('opacity-0');
+      preloaderHideTimer = setTimeout(() => el.classList.add('hidden'), 260);
+    }
+
+    function showPreloader(label) {
+      const el = document.getElementById('site-preloader');
+      const status = document.getElementById('preloader-status');
+      if (!el) return;
+      if (status && label) status.textContent = label;
+      clearTimeout(preloaderHideTimer);
+      clearTimeout(preloaderSafetyTimer);
+      el.classList.remove('hidden');
+      requestAnimationFrame(() => el.classList.remove('opacity-0'));
+      preloaderSafetyTimer = setTimeout(() => hidePreloader(), 900);
+    }
+
+    function runTransitionLoader(label, callback, durationMs) {
+      const ms = Math.min(typeof durationMs === 'number' ? durationMs : 220, 350);
+      showPreloader(label || 'Chargement en cours…');
+      setTimeout(() => {
+        try {
+          if (typeof callback === 'function') callback();
+        } finally {
+          hidePreloader();
+        }
+      }, ms);
+    }
+
+    function transitionToSection(selector, label) {
+      const target = document.querySelector(selector);
+      runTransitionLoader(label || 'Navigation…', () => {
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 220);
+    }
+
+    /* Watchdog global : garantit que le préchargeur ne reste jamais figé */
+    setTimeout(() => hidePreloader(), 1000);
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => hidePreloader(), 350);
+    }, { once: true });
+    window.addEventListener('load', () => {
+      updateSiteChromeHeight();
+      setTimeout(() => hidePreloader(), 120);
+    }, { once: true });
+
+    function buildInstitutionalPortraitDataUrl() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 1000;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+      const bg = ctx.createLinearGradient(0, 0, 0, 1000);
+      bg.addColorStop(0, '#E6F5EE');
+      bg.addColorStop(0.55, '#F7F9F8');
+      bg.addColorStop(1, '#EBF2FC');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 800, 1000);
+      ctx.beginPath();
+      ctx.arc(400, 390, 155, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#C9A227';
+      ctx.stroke();
+      ctx.fillStyle = '#275696';
+      ctx.font = '700 22px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PORTRAIT OFFICIEL • PRESIDENCE.GA', 400, 635);
+      ctx.fillStyle = '#10201A';
+      ctx.font = '600 34px "Playfair Display", Georgia, serif';
+      ctx.fillText('Brice Clotaire Oligui Nguema', 400, 690);
+      return canvas.toDataURL('image/png');
+    }
+
+    function handlePortraitFallback(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById('president-portrait-fallback');
+      if (!fallback) return;
+      if (!fallback.src) fallback.src = buildInstitutionalPortraitDataUrl();
+      fallback.classList.remove('hidden');
+    }
+
+    function handlePalaceBannerFallback(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById('palace-banner-fallback');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function updateSiteChromeHeight() {
+      const chrome = document.getElementById('site-chrome');
+      if (!chrome) return;
+      const totalHeight = Math.ceil(chrome.getBoundingClientRect().height) + 5;
+      document.documentElement.style.setProperty('--site-chrome-height', `${totalHeight}px`);
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const chromeEl = document.getElementById('site-chrome');
+      if (chromeEl) new ResizeObserver(updateSiteChromeHeight).observe(chromeEl);
+    }
+    window.addEventListener('resize', updateSiteChromeHeight, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.transform = `scaleX(${ratio})`;
+      const chrome = document.getElementById('site-chrome');
+      if (chrome) chrome.classList.toggle('shadow-sm', window.scrollY > 8);
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    function initDailyUniqueVisitorCounter() {
+      const now = new Date();
+      const dayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const visitorKey = `presidence_visitor_${dayKey}`;
+      const countKey = `presidence_unique_count_${dayKey}`;
+      let uniqueCount = 1;
+      try {
+        const storedCount = parseInt(localStorage.getItem(countKey) || '0', 10);
+        uniqueCount = Number.isFinite(storedCount) && storedCount > 0 ? storedCount : 1;
+        if (!localStorage.getItem(visitorKey)) {
+          localStorage.setItem(visitorKey, `v_${Date.now().toString(36)}`);
+          uniqueCount = storedCount > 0 ? storedCount + 1 : 1;
+          localStorage.setItem(countKey, String(uniqueCount));
+        }
+      } catch (_) {
+        uniqueCount = 1;
+      }
+      ['header-unique-visitors', 'hero-unique-visitors', 'footer-unique-visitors', 'modal-unique-visitors'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(uniqueCount);
+      });
+      const dateEl = document.getElementById('visitor-date-label');
+      if (dateEl) dateEl.textContent = dayKey;
+    }
+
+    function openVisitorInfoModal() {
+      initDailyUniqueVisitorCounter();
+      document.getElementById('visitor-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    const I18N = {
+      fr: {
+        brand_title: 'Présidence de la République Gabonaise',
+        brand_sub: 'Portail Officiel • presidence.ga',
+        nav_home: 'Accueil', nav_news: 'Actualités', nav_ministries: 'Ministres',
+        nav_invest: 'Investir', nav_videos: 'WebTV', nav_texts: 'Textes', nav_contact: 'Contact',
+        hero_eyebrow: 'Palais Rénovation • Libreville',
+        hero_title: 'Un Gabon ouvert,<br />souverain et durable.',
+        hero_sub: "Portail officiel de la Présidence de la République Gabonaise — Dépêches d'État, attractivité économique et transparence institutionnelle.",
+        hero_cta_1: 'Investir au Gabon', hero_cta_2: 'Voir la dernière allocution',
+      },
+      en: {
+        brand_title: 'Presidency of the Gabonese Republic',
+        brand_sub: 'Official Portal • presidence.ga',
+        nav_home: 'Home', nav_news: 'News', nav_ministries: 'Ministers',
+        nav_invest: 'Invest', nav_videos: 'WebTV', nav_texts: 'Texts', nav_contact: 'Contact',
+        hero_eyebrow: 'Palais Rénovation • Libreville',
+        hero_title: 'An open, sovereign<br />and sustainable Gabon.',
+        hero_sub: 'Official portal of the Presidency of the Gabonese Republic — State dispatches, economic attractiveness and institutional transparency.',
+        hero_cta_1: 'Invest in Gabon', hero_cta_2: 'Watch latest address',
+      },
+      ar: {
+        brand_title: 'رئاسة الجمهورية الغابونية',
+        brand_sub: 'البوابة الرسمية • presidence.ga',
+        nav_home: 'الرئيسية', nav_news: 'الأخبار', nav_ministries: 'الوزراء',
+        nav_invest: 'الاستثمار', nav_videos: 'التلفزيون', nav_texts: 'النصوص', nav_contact: 'اتصال',
+        hero_eyebrow: 'قصر التجديد • ليبرفيل',
+        hero_title: 'غابون منفتحة<br />ذات سيادة ومستدامة.',
+        hero_sub: 'البوابة الرسمية لرئاسة الجمهورية الغابونية — بيانات الدولة والجاذبية الاقتصادية والشفافية المؤسسية.',
+        hero_cta_1: 'الاستثمار في الغابون', hero_cta_2: 'مشاهدة أحدث كلمة',
+      },
+    };
+
+    function switchLang(lang) {
+      const dict = I18N[lang] || I18N.fr;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      const btnFr = document.getElementById('btn-fr');
+      const btnEn = document.getElementById('btn-en');
+      const moreBtn = document.getElementById('btn-more-lang');
+      const moreLabel = document.getElementById('lang-more-label');
+      btnFr.className = lang === 'fr' ? 'px-3 py-1.5 rounded-s-full bg-gabon-green text-white transition' : 'px-3 py-1.5 rounded-s-full text-graphite hover:text-ink transition';
+      btnEn.className = lang === 'en' ? 'px-3 py-1.5 bg-gabon-green text-white transition' : 'px-3 py-1.5 text-graphite hover:text-ink transition';
+      if (!['fr', 'en'].includes(lang)) {
+        moreLabel.textContent = lang.toUpperCase();
+        moreBtn.classList.add('bg-gabon-blue', 'text-white');
+      } else {
+        moreLabel.textContent = 'Plus';
+        moreBtn.classList.remove('bg-gabon-blue', 'text-white');
+      }
+      document.getElementById('lang-menu').classList.add('hidden');
+      requestAnimationFrame(updateSiteChromeHeight);
+    }
+
+    function toggleLangMenu(e) {
+      e.stopPropagation();
+      const menu = document.getElementById('lang-menu');
+      menu.classList.toggle('hidden');
+    }
+    document.addEventListener('click', () => {
+      const menu = document.getElementById('lang-menu');
+      if (menu) menu.classList.add('hidden');
+    });
+
+    const SECTORS = [
+      { id: 'energie', label: 'Énergie', title: 'Hydroélectricité & Gaz Industriel', desc: 'Développement des barrages et plan décennal du gaz pour sécuriser l’énergie domestique et l’exportation régionale.', img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'bois', label: 'Bois & Forêt', title: 'Deuxième Transformation & Carbone', desc: 'Valorisation durable des essences tropicales certifiées et crédits carbone souverains.', img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80' },
+      { id: 'mines', label: 'Mines', title: 'Manganèse, Fer & Métallurgie', desc: 'Raffinage local, infrastructures ferroviaires et chaînes de valeur industrielles.', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80' },
+      { id: 'agro', label: 'Agro-industrie', title: 'Souveraineté Alimentaire', desc: 'Pôles agricoles intégrés, huile de palme durable, cacao et transformation locale.', img: 'https://images.unsplash.com/photo-1500937359358-90b15e346280?auto=format&fit=crop&w=900&q=80' },
+      { id: 'tourisme', label: 'Tourisme & Tech', title: 'Écotourisme & Numérique', desc: 'Parcs nationaux, connectivité fibre et services numériques souverains.', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80' },
+    ];
+
+    const CONTENT = {
+      'woleu-ntem': { tag: 'Territoires', date: 'Décembre 2026', title: 'Woleu-Ntem : agriculture, industrie, routes et « Noël Ensemble »', summary: 'Déplacement officiel consacré au désenclavement routier, à l’appui aux filières agricoles locales et au soutien aux familles.' },
+      'oyem': { tag: 'Économie & Gaz', date: '15–21 Décembre 2026', title: 'Grand Minkong et plan décennal du gaz pour l’industrie', summary: 'Priorité donnée à l’approvisionnement énergétique durable, à la structuration industrielle et à l’emploi local.' },
+      'cm-dec': { tag: 'Institution', date: '15 Décembre 2026', title: 'Conseil des ministres : transports nautiques et réformes', summary: 'Adoption de mesures de modernisation des liaisons maritimes et fluviales ainsi que de textes d’organisation publique.' },
+    };
+
+    const VIDEOS = {
+      'v-hero': { cat: 'Allocution • Vedette', title: 'Cap sur la transformation locale et l’emploi 2027', duration: '14:28', poster: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80' },
+      'v-nkok': { cat: 'Industrie', title: 'Immersion dans la Zone Économique de Nkok', duration: '04:15', poster: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80' },
+      'v-diplomatie': { cat: 'Diplomatie', title: 'Forum international sur la biodiversité', duration: '06:42', poster: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80' },
+      'v-route': { cat: 'Travaux', title: 'Avancement des axes routiers nationaux', duration: '03:50', poster: 'https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=1400&q=80' },
+    };
+
+    const ARCHIVES = [
+      { date: '15 Déc. 2026', ref: 'CM-2026-12', type: 'Conseil des ministres', title: 'Communiqué du Conseil des ministres — Transports nautiques & réformes' },
+      { date: '12 Déc. 2026', ref: 'DSC-2026-09', type: 'Discours', title: 'Adresse sur la souveraineté alimentaire et la transformation locale' },
+      { date: '04 Déc. 2026', ref: 'DCR-2026-418', type: 'Décret', title: 'Décret portant création du guichet d’accompagnement des investisseurs' },
+    ];
+
+    const MINISTRIES = [
+      {
+        id: 'communication',
+        name: 'Ministère de la Communication',
+        pole: 'Souveraineté numérique & Médias',
+        accent: 'gabon-green',
+        fbPage: 'facebook.com/MinComGabon',
+        fbHandle: '@MinComGabon',
+        summary: 'Coordination de la parole publique, modernisation des médias d’État et standardisation des portails `.ga`.',
+        activities: [
+          { date: 'Déc. 2026', title: 'Déploiement de la charte numérique unifiée des administrations', status: 'En cours' },
+          { date: '18 Déc. 2026', title: 'Point presse conjoint sur la couverture de la tournée Woleu-Ntem', status: 'Publié' },
+        ],
+        fbPosts: [
+          { time: 'Il y a 18 min', text: 'Direct : lancement des ateliers de modernisation des portails publics `.ga`.', likes: '412', comments: '38' },
+        ],
+        texts: ['CM-2026-12', 'DSC-2026-09'],
+      },
+      {
+        id: 'economie',
+        name: 'Ministère de l’Économie et des Finances',
+        pole: 'Budget, Fiscalité & Attractivité',
+        accent: 'gabon-blue',
+        fbPage: 'facebook.com/MinecoFinGabon',
+        fbHandle: '@MinecoFinGabon',
+        summary: 'Pilotage de la feuille de route budgétaire 2026–2027, transparence des finances publiques et partenariats.',
+        activities: [
+          { date: '19 Déc. 2026', title: 'Présentation des dispositifs d’appui aux PME agro-industrielles', status: 'Publié' },
+        ],
+        fbPosts: [
+          { time: 'Il y a 2 h', text: 'Note d’information : calendrier de suivi des investissements publics 2026–2027.', likes: '680', comments: '51' },
+        ],
+        texts: ['DCR-2026-418', 'CM-2026-12'],
+      },
+      {
+        id: 'energie',
+        name: 'Ministère de l’Énergie et des Ressources Hydrauliques',
+        pole: 'Transition énergétique & Gaz',
+        accent: 'gabon-gold',
+        fbPage: 'facebook.com/EnergieGabonOfficiel',
+        fbHandle: '@EnergieGabonOfficiel',
+        summary: 'Sécurisation de l’alimentation électrique, plan décennal du gaz industriel et extensions hydroélectriques.',
+        activities: [
+          { date: '20 Déc. 2026', title: 'Coordination du plan décennal du gaz pour les zones industrielles', status: 'Prioritaire' },
+        ],
+        fbPosts: [
+          { time: 'Il y a 4 h', text: 'Point technique : renforcement des postes sources dans le Grand Libreville.', likes: '530', comments: '67' },
+        ],
+        texts: ['DSC-2026-09'],
+      },
+      {
+        id: 'agriculture',
+        name: 'Ministère de l’Agriculture et de la Souveraineté Alimentaire',
+        pole: 'Terroirs & Transformation',
+        accent: 'gabon-green',
+        fbPage: 'facebook.com/AgriGabonOfficiel',
+        fbHandle: '@AgriGabonOfficiel',
+        summary: 'Structuration des bassins de production et sécurisation des filières vivrières.',
+        activities: [
+          { date: '21 Déc. 2026', title: 'Accompagnement des coopératives du Woleu-Ntem et du Grand Minkong', status: 'Publié' },
+        ],
+        fbPosts: [
+          { time: 'Il y a 5 h', text: 'Coopératives d’Oyem : remise d’équipements de transformation.', likes: '910', comments: '72' },
+        ],
+        texts: ['DSC-2026-09'],
+      },
+    ];
+
+    let activeMinistryId = MINISTRIES[0].id;
+    let fbSyncCount = 0;
+
+    function getMinistryBadgeStyle(status) {
+      if (status === 'Prioritaire') return 'bg-gabon-goldPale text-gabon-goldDark border-gabon-gold/40';
+      if (status === 'En cours') return 'bg-gabon-bluePale text-gabon-blueDark border-gabon-blue/30';
+      return 'bg-gabon-greenPale text-gabon-greenDark border-gabon-green/30';
+    }
+
+    function selectMinistry(id) {
+      const m = MINISTRIES.find((item) => item.id === id);
+      runTransitionLoader(m ? m.name : 'Ministère…', () => {
+        activeMinistryId = id;
+        renderMinistries();
+      }, 180);
+    }
+
+    function syncFacebookMinistries() {
+      fbSyncCount += 1;
+      const dot = document.getElementById('fb-sync-dot');
+      const label = document.getElementById('fb-sync-label');
+      const lastSync = document.getElementById('fb-last-sync');
+      dot.classList.add('video-playing-dot');
+      label.textContent = 'Synchronisation…';
+      runTransitionLoader('Synchronisation des pages ministérielles…', () => {
+        dot.classList.remove('video-playing-dot');
+        label.textContent = 'Synchroniser le flux';
+        const now = new Date();
+        lastSync.textContent = `Synchronisé à ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} (${fbSyncCount})`;
+        showToast('Flux ministériel synchronisé.');
+      }, 300);
+    }
+
+    function openArchiveByRef(ref) {
+      const found = ARCHIVES.find((a) => a.ref === ref);
+      if (!found) return;
+      runTransitionLoader(`Ouverture ${found.ref}…`, () => {
+        document.getElementById('reader-tag').textContent = `${found.type} • ${found.ref}`;
+        document.getElementById('reader-date').textContent = found.date;
+        document.getElementById('reader-title').textContent = found.title;
+        document.getElementById('reader-summary').textContent = 'Texte officiel publié par la Chancellerie de la Présidence de la République Gabonaise.';
+        document.getElementById('reader-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }, 180);
+    }
+
+    function renderMinistries() {
+      const pillsEl = document.getElementById('ministries-quick-pills');
+      const listEl = document.getElementById('ministries-list');
+      const detailEl = document.getElementById('ministry-detail');
+      pillsEl.innerHTML = MINISTRIES.map((m) => {
+        const isActive = m.id === activeMinistryId;
+        const shortName = m.name.replace(/^Ministère (de la |de l’|des )/, '');
+        return `<button type="button" onclick="selectMinistry('${m.id}')" class="px-4 py-2 rounded-full text-xs font-semibold transition border ${isActive ? 'bg-gabon-green text-white border-gabon-green shadow-sm' : 'bg-white text-graphite border-slate-200 hover:border-gabon-green hover:text-gabon-greenDark'}">${shortName}</button>`;
+      }).join('');
+
+      listEl.innerHTML = MINISTRIES.map((m) => {
+        const isActive = m.id === activeMinistryId;
+        return `<button type="button" onclick="selectMinistry('${m.id}')" class="w-full text-left p-4 rounded-2xl border transition flex items-start justify-between gap-3 ${isActive ? 'bg-white border-gabon-green shadow-sm ring-1 ring-gabon-green/20' : 'bg-white/85 border-slate-200/80 hover:bg-white hover:border-gabon-green/50'}"><div class="min-w-0"><div class="flex items-center gap-2 text-[10px] font-bold tracking-[0.16em] uppercase text-gabon-blueDark"><span class="truncate">${m.pole}</span><span class="text-muted font-normal">• FB</span></div><div class="font-serif text-base text-ink font-medium mt-0.5 leading-snug">${m.name}</div></div><span class="text-xs font-semibold shrink-0 ${isActive ? 'text-gabon-green' : 'text-muted'}">Voir →</span></button>`;
+      }).join('');
+
+      const current = MINISTRIES.find((m) => m.id === activeMinistryId) || MINISTRIES[0];
+      const topBarClass = current.accent === 'gabon-blue' ? 'bg-gabon-blue' : current.accent === 'gabon-gold' ? 'bg-gabon-gold' : 'bg-gabon-green';
+      const linkedTextsHtml = (current.texts || []).map((ref) => `<button type="button" onclick="openArchiveByRef('${ref}')" class="px-3 py-1 rounded-full bg-ivory hover:bg-gabon-greenPale border border-slate-200 text-[11px] font-mono text-gabon-blueDark hover:text-gabon-greenDark transition">${ref}</button>`).join('');
+
+      detailEl.innerHTML = `
+        <div class="panel-enter">
+          <div class="h-1.5 w-full ${topBarClass}"></div>
+          <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-gabon-greenDark">${current.pole}</div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink font-medium">${current.name}</h3>
+                <p class="text-sm text-graphite leading-relaxed">${current.summary}</p>
+              </div>
+              <button type="button" onclick="openContactModal()" class="px-4 py-2.5 rounded-full bg-ivory hover:bg-gabon-greenPale border border-slate-200 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink hover:text-gabon-greenDark transition shrink-0">Saisir le cabinet</button>
+            </div>
+            <div class="space-y-3">
+              <div class="text-[11px] font-bold tracking-[0.18em] uppercase text-ink">Activités récentes menées</div>
+              <div class="divide-y divide-slate-100 rounded-2xl border border-slate-200/70 bg-ivory/60 px-4">
+                ${current.activities.map((act) => `<div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><div class="text-[10px] font-semibold tracking-[0.14em] uppercase text-muted">${act.date}</div><div class="text-sm font-medium text-ink">${act.title}</div></div><span class="px-2.5 py-1 rounded-full text-[10px] font-semibold border w-fit shrink-0 ${getMinistryBadgeStyle(act.status)}">${act.status}</span></div>`).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted mr-1">Textes liés :</span>
+              ${linkedTextsHtml}
+            </div>
+            <div class="space-y-3 rounded-2xl border border-gabon-blue/25 bg-gabon-bluePale/35 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-gabon-blue"></span><span class="text-xs font-bold uppercase tracking-[0.14em] text-gabon-blueDark">Aperçu Facebook • ${current.fbHandle}</span></div>
+                <span class="text-[11px] text-muted">${current.fbPage}</span>
+              </div>
+              ${current.fbPosts.map((post) => `<div class="p-4 rounded-xl bg-white border border-slate-200/80 space-y-2"><div class="flex items-center justify-between text-[11px] text-muted"><span class="font-semibold text-ink">${current.name}</span><span>${post.time}</span></div><p class="text-sm text-graphite leading-relaxed">${post.text}</p><div class="flex items-center gap-4 text-[11px] text-muted pt-1"><span>${post.likes} mentions J’aime</span><span>${post.comments} commentaires</span></div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSectors(sector) {
+      const grid = document.getElementById('sectors-grid');
+      const list = sector === 'all' ? SECTORS : SECTORS.filter((s) => s.id === sector);
+      grid.innerHTML = list.map((s) => `<article class="shine-card chancery-lift group rounded-2xl overflow-hidden bg-ivory border border-slate-200/80 flex flex-col"><div class="aspect-[16/10] overflow-hidden bg-mist"><img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" /></div><div class="p-6 flex-1 flex flex-col justify-between space-y-4"><div class="space-y-2"><div class="text-[10px] font-bold tracking-[0.2em] uppercase text-gabon-greenDark">${s.label}</div><h3 class="font-serif text-xl text-ink font-medium">${s.title}</h3><p class="text-sm text-graphite leading-relaxed">${s.desc}</p></div><button type="button" onclick="openContactModal('investisseur')" class="text-xs font-semibold tracking-[0.14em] uppercase text-gabon-blueDark hover:text-gabon-green transition w-fit">Demander le dossier →</button></div></article>`).join('');
+      document.querySelectorAll('.sector-tab').forEach((btn) => {
+        const active = btn.dataset.sector === sector;
+        btn.className = active ? 'sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-ink text-white transition' : 'sector-tab px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition';
+      });
+    }
+    function filterSectors(sector) {
+      runTransitionLoader('Filtrage sectoriel…', () => renderSectors(sector), 180);
+    }
+
+    function renderArchives(filter) {
+      const tbody = document.getElementById('archive-tbody');
+      const rows = filter === 'all' ? ARCHIVES : ARCHIVES.filter((a) => a.type === filter);
+      tbody.innerHTML = rows.map((r) => `<tr class="hover:bg-ivory/70 transition"><td class="py-4 pr-4 whitespace-nowrap text-xs text-muted">${r.date}</td><td class="py-4 px-4 whitespace-nowrap font-mono text-xs text-gabon-blueDark font-semibold">${r.ref}</td><td class="py-4 px-4 font-medium text-ink">${r.title}</td><td class="py-4 pl-4 text-right whitespace-nowrap"><button type="button" onclick="openArchiveByRef('${r.ref}')" class="text-xs font-semibold text-gabon-greenDark hover:underline">Consulter</button></td></tr>`).join('');
+      document.querySelectorAll('.archive-tab').forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active ? 'archive-tab px-4 py-2 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-ink text-white transition' : 'archive-tab px-4 py-2 rounded-full text-[11px] font-semibold tracking-[0.12em] uppercase bg-white border border-slate-200 text-graphite hover:border-gabon-green transition';
+      });
+    }
+    function filterArchives(filter) {
+      runTransitionLoader('Archives officielles…', () => renderArchives(filter), 180);
+    }
+
+    let simTimer = null;
+    let simSeconds = 0;
+    function openVideoModal(id) {
+      const v = VIDEOS[id];
+      if (!v) return;
+      runTransitionLoader('Préparation WebTV…', () => {
+        document.getElementById('vm-poster').src = v.poster;
+        document.getElementById('vm-category').textContent = v.cat;
+        document.getElementById('vm-title').textContent = v.title;
+        document.getElementById('vm-time').textContent = `00:00 / ${v.duration}`;
+        document.getElementById('vm-progress').style.width = '0%';
+        document.getElementById('video-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        startSimPlay();
+      }, 220);
+    }
+    function startSimPlay() {
+      stopSimPlay();
+      simSeconds = 0;
+      document.getElementById('vm-icon-play').classList.add('hidden');
+      document.getElementById('vm-icon-pause').classList.remove('hidden');
+      simTimer = setInterval(() => {
+        simSeconds += 1;
+        document.getElementById('vm-progress').style.width = `${Math.min((simSeconds / 120) * 100, 100)}%`;
+        document.getElementById('vm-time').textContent = `${String(Math.floor(simSeconds / 60)).padStart(2, '0')}:${String(simSeconds % 60).padStart(2, '0')} / 14:28`;
+      }, 1000);
+    }
+    function stopSimPlay() {
+      if (simTimer) { clearInterval(simTimer); simTimer = null; }
+      document.getElementById('vm-icon-play').classList.remove('hidden');
+      document.getElementById('vm-icon-pause').classList.add('hidden');
+    }
+    function toggleSimPlay() { if (simTimer) stopSimPlay(); else startSimPlay(); }
+    function closeVideoModal() { stopSimPlay(); document.getElementById('video-modal').classList.add('hidden'); document.body.style.overflow = ''; }
+    function copyShareLink() {
+      try {
+        const t = document.createElement('input');
+        t.value = window.location.href;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+      } catch (_) {}
+      showToast('Lien officiel copié.');
+    }
+
+    function openReaderModal(id) {
+      const item = CONTENT[id];
+      if (!item) return;
+      runTransitionLoader('Ouverture de la dépêche…', () => {
+        document.getElementById('reader-tag').textContent = item.tag;
+        document.getElementById('reader-date').textContent = item.date;
+        document.getElementById('reader-title').textContent = item.title;
+        document.getElementById('reader-summary').textContent = item.summary;
+        document.getElementById('reader-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }, 180);
+    }
+
+    function openSearchModal() { document.getElementById('search-modal').classList.remove('hidden'); document.getElementById('global-search').focus(); quickSearch(''); }
+    function quickSearch(q) {
+      const query = (q || '').toLowerCase().trim();
+      const box = document.getElementById('search-results');
+      const matches = ARCHIVES.filter((a) => a.title.toLowerCase().includes(query) || a.ref.toLowerCase().includes(query));
+      box.innerHTML = matches.length ? matches.map((m) => `<button type="button" onclick="closeModal('search-modal'); openArchiveByRef('${m.ref}')" class="w-full text-left py-3 hover:text-gabon-green flex justify-between gap-3"><span class="truncate">${m.title}</span><span class="font-mono text-[10px] text-muted shrink-0">${m.ref}</span></button>`).join('') : '<div class="py-5 text-center text-xs text-muted">Aucun résultat.</div>';
+    }
+
+    function openContactModal(mode) {
+      runTransitionLoader('Chancellerie…', () => {
+        document.getElementById('contact-modal-title').textContent = mode === 'investisseur' ? 'Guichet Unique — Investisseurs' : 'Écrire au Président';
+        document.getElementById('contact-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }, 180);
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.body.style.overflow = ''; }
+    function toggleMobileNav() { document.getElementById('mobile-nav').classList.toggle('hidden'); requestAnimationFrame(updateSiteChromeHeight); }
+    function submitContact(e) { e.preventDefault(); closeModal('contact-modal'); e.target.reset(); showToast('Votre demande a été transmise avec succès.'); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    const PUB_ALERTS = [
+      { id: 'cm-dec', short: 'Conseil des ministres', tag: 'Communiqué officiel', title: 'Conseil des ministres : transports nautiques et réformes' },
+      { id: 'woleu-ntem', short: 'Tournée Woleu-Ntem', tag: 'Territoires', title: 'Woleu-Ntem : agriculture, industrie, routes et « Noël Ensemble »' },
+      { id: 'oyem', short: 'Plan gaz & Grand Minkong', tag: 'Économie & Gaz', title: 'Grand Minkong et plan décennal du gaz pour l’industrie' },
+    ];
+    let pubAlertIndex = 0;
+    function renderPubAlert() {
+      const item = PUB_ALERTS[pubAlertIndex % PUB_ALERTS.length] || {short:'',tag:'',title:''};
+      document.getElementById('pub-alert-short').textContent = item.short;
+      document.getElementById('pub-alert-tag').textContent = item.tag;
+      document.getElementById('pub-alert-title').textContent = item.title;
+    }
+    function togglePubAlertExpanded(expand) {
+      document.getElementById('pub-alert-compact').classList.toggle('hidden', Boolean(expand));
+      document.getElementById('pub-alert-card').classList.toggle('hidden', !expand);
+    }
+    function cyclePubAlert() { if (!PUB_ALERTS.length) return; pubAlertIndex = (pubAlertIndex + 1) % PUB_ALERTS.length; renderPubAlert(); document.getElementById('pub-alert-pill').classList.remove('hidden'); }
+    function dismissPubAlert() { document.getElementById('pub-alert-pill').classList.add('hidden'); }
+    function openCurrentPubAlert() { if (!PUB_ALERTS.length) return; const item = PUB_ALERTS[pubAlertIndex % PUB_ALERTS.length]; togglePubAlertExpanded(false); openReaderModal(item.id); }
+
+    // Publication locale : les modifications sont partagées dans ce navigateur.
+    const PORTAL_KEY = 'presidence_portal_v1';
+    let portalData = null;
+    try { portalData = JSON.parse(localStorage.getItem(PORTAL_KEY) || 'null'); } catch(e) {}
+    if (portalData && portalData.data) {
+      const d = portalData.data;
+      if (Array.isArray(d.SECTORS)) SECTORS.splice(0, SECTORS.length, ...d.SECTORS);
+      if (Array.isArray(d.ARCHIVES)) ARCHIVES.splice(0, ARCHIVES.length, ...d.ARCHIVES);
+      if (Array.isArray(d.MINISTRIES) && d.MINISTRIES.length) {
+        MINISTRIES.splice(0, MINISTRIES.length, ...d.MINISTRIES);
+        activeMinistryId = MINISTRIES[0].id;
+      }
+      if (d.CONTENT) { Object.keys(CONTENT).forEach(k=>delete CONTENT[k]); Object.assign(CONTENT,d.CONTENT); }
+      if (d.VIDEOS) { Object.keys(VIDEOS).forEach(k=>delete VIDEOS[k]); Object.assign(VIDEOS,d.VIDEOS); }
+      if (Array.isArray(d.PUB_ALERTS)) PUB_ALERTS.splice(0,PUB_ALERTS.length,...d.PUB_ALERTS);
+      if (d.settings) {
+        if(d.settings.logo) document.getElementById('official-logo').src=d.settings.logo;
+        if(d.settings.brand) document.querySelectorAll('[data-i18n="brand_title"]').forEach(el=>el.textContent=d.settings.brand);
+        if(d.settings.subtitle) document.querySelectorAll('[data-i18n="brand_sub"]').forEach(el=>el.textContent=d.settings.subtitle);
+        if(d.settings.hero) { const el=document.querySelector('#accueil h1'); if(el) el.textContent=d.settings.hero; }
+      }
+      // Médiathèque administrable.
+      const videoGrid = document.querySelector('#videos .grid');
+      if (videoGrid) {
+        const escV = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        videoGrid.className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+        videoGrid.replaceChildren();
+        Object.entries(VIDEOS).forEach(([id,v])=>{
+          const b=document.createElement('button'); b.type='button';
+          b.className='text-left rounded-2xl border bg-ivory overflow-hidden';
+          const img=document.createElement('img'); img.src=v.poster || ''; img.alt=v.title; img.className='w-full aspect-video object-cover';
+          const t=document.createElement('div'); t.className='p-5';
+          t.innerHTML='<small>'+escV(v.cat)+' · '+escV(v.duration)+'</small><h3 class="font-serif text-xl">'+escV(v.title)+'</h3><span>Lire la vidéo →</span>';
+          b.append(img,t); b.onclick=()=>openVideoModal(id); videoGrid.append(b);
+        });
+      }
+      // Fil et cartes d'actualité éditables.
+      const news = document.querySelector('#actualites .grid');
+      if (news) {
+        const esc = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const entries=Object.entries(CONTENT);
+        news.innerHTML='';
+        news.className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+        entries.forEach(([id,a])=>{
+          const card=document.createElement('button'); card.type='button';
+          card.className='text-left rounded-2xl border border-slate-200 bg-ivory p-6 space-y-3 hover:shadow-lg transition';
+          card.innerHTML='<div class="text-xs text-gabon-greenDark font-bold">'+esc(a.tag)+' · '+esc(a.date)+'</div><h3 class="font-serif text-xl">'+esc(a.title)+'</h3><p class="text-sm text-muted">'+esc(a.summary)+'</p><span class="text-xs text-gabon-greenDark">Lire la dépêche →</span>';
+          card.onclick=()=>openReaderModal(id); news.appendChild(card);
+        });
+      }
+    }
+    renderPubAlert();
+    renderSectors('all');
+    renderArchives('all');
+    renderMinistries();
+    initDailyUniqueVisitorCounter();
+    updateSiteChromeHeight();
+  </script>
+<a href="admin.html" class="fixed bottom-4 left-4 z-40 rounded-full bg-slate-900 text-white px-4 py-2 text-xs shadow-lg" title="Administration locale">Administration</a>
+</body>
+</html>
