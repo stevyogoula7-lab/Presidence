@@ -207,6 +207,51 @@
     @media (prefers-reduced-motion: reduce) {
       .seal-mark::before, .seal-mark img, .portrait-wrap, .portrait-wrap::before, .portrait-photo::after, .palace-photo { animation:none !important; }
     }
+    /* Le Gabon à distance + Gouvernement */
+    .gx-dark { background:radial-gradient(1000px 500px at 85% -10%,rgba(58,117,196,.35),transparent),radial-gradient(800px 500px at 0% 110%,rgba(252,209,22,.16),transparent),#062d20; color:#fff; }
+    .gx-pill { padding:.6rem 1rem; border-radius:99px; border:1px solid rgba(255,255,255,.18); font-size:.78rem; font-weight:600; transition:.25s; }
+    .gx-pill:hover { background:rgba(255,255,255,.1); }
+    .gx-pill[aria-pressed="true"] { background:#FCD116; border-color:#FCD116; color:#062d20; }
+    .gx-glass { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:1.5rem; }
+    .gx-stage { position:relative; isolation:isolate; min-height:20rem; background-size:cover; background-position:center; }
+    .gx-card { transition:transform .35s, box-shadow .35s, border-color .35s; }
+    .gx-card:hover { transform:translateY(-6px); box-shadow:0 24px 45px -24px rgba(0,0,0,.45); border-color:#FCD116; }
+    .gx-btn { display:inline-flex; align-items:center; gap:.5rem; margin-top:auto; align-self:flex-start; padding:.55rem 1rem; border-radius:99px; font-size:.75rem; font-weight:700; background:#009E60; color:#fff; }
+    .gx-btn:hover { background:#007a4a; }
+    .gx-soon { background:rgba(127,140,132,.16); color:inherit; opacity:.75; font-weight:600; }
+    .gx-soon:hover { background:rgba(127,140,132,.16); }
+    .gv { background:radial-gradient(900px 420px at 50% 0,rgba(0,158,96,.10),transparent),linear-gradient(#f7faf8,#fff); }
+    .gv-bar { display:flex; flex-direction:column; align-items:center; gap:1rem; margin-bottom:2.5rem; }
+    .gv-chip { padding:.55rem 1.05rem; border-radius:99px; border:1px solid #d5e0d9; background:#fff; font-size:.75rem; font-weight:700; color:#17352a; transition:.25s; }
+    .gv-chip[aria-pressed="true"] { background:#062d20; border-color:#062d20; color:#FCD116; }
+    .gv-search { width:100%; max-width:30rem; padding:.8rem 1.4rem; border-radius:99px; border:1px solid #d5e0d9; background:#fff; font-size:.85rem; box-shadow:0 12px 30px -22px rgba(6,45,32,.6); }
+    .gv-title { display:flex; align-items:center; gap:1rem; margin:2.75rem 0 1.25rem; font-size:.7rem; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:#06764a; }
+    .gv-title::before,.gv-title::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,#c9a227,transparent); }
+    .gv-grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr)); }
+    .gv-grid.gv-state { grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); }
+    .gv-card { --c:#009E60; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.6rem; padding:0 1.4rem 1.5rem; border-radius:1.6rem; background:#fff; border:1px solid #e3ebe6; box-shadow:0 18px 40px -32px rgba(6,45,32,.55); transition:transform .4s, box-shadow .4s, border-color .4s; }
+    .gv-card:hover { transform:translateY(-8px); border-color:var(--c); box-shadow:0 30px 55px -28px color-mix(in srgb,var(--c) 70%,transparent); }
+    .gv-head { align-self:stretch; margin:0 -1.4rem; height:6rem; background:linear-gradient(135deg,color-mix(in srgb,var(--c) 65%,#000),var(--c)); position:relative; overflow:hidden; }
+    .gv-head img { position:absolute; right:-1.5rem; top:-1rem; width:8.5rem; opacity:.2; transition:transform .8s; }
+    .gv-card:hover .gv-head img { transform:rotate(14deg) scale(1.12); }
+    .gv-head svg { position:absolute; left:1.1rem; top:1.1rem; width:1.7rem; height:1.7rem; color:#fff; }
+    .gv-face { width:5.5rem; height:5.5rem; margin-top:-3.2rem; z-index:1; border-radius:50%; padding:3px; background:conic-gradient(#009E60,#FCD116,#3A75C4,#009E60); }
+    .gv-face > * { width:100%; height:100%; border-radius:50%; border:3px solid #fff; object-fit:cover; background:#f1f6f3; display:grid; place-items:center; font-family:Georgia,serif; font-size:1.35rem; font-weight:700; color:#062d20; }
+    .gv-rank { font-size:.62rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#7a6110; }
+    .gv-card { cursor:pointer; }
+    .gv-actions { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin-top:auto; } .gv-lead .gv-actions { justify-content:flex-start; }
+    .gv-card h3 { font-family:Georgia,serif; font-size:1.05rem; line-height:1.35; color:#10271d; }
+    .gv-card p { font-size:.85rem; color:#52685d; margin-bottom:.4rem; }
+    .gv-card .gx-btn { align-self:center; }
+    .gv-lead { flex-direction:row; flex-wrap:wrap; justify-content:center; text-align:left; gap:2rem; padding:2.5rem; max-width:56rem; margin:0 auto; color:#fff; background:linear-gradient(120deg,#04241a,#0a5c3d); border:1px solid #c9a227; }
+    .gv-lead .gx-btn { align-self:flex-start; }
+    .gv-lead .gv-face { width:9rem; height:9rem; margin:0; }
+    .gv-lead .gv-face > * { font-size:2.2rem; }
+    .gv-lead h3 { color:#fff; font-size:1.7rem; } .gv-lead p { color:rgba(255,255,255,.8); font-size:1rem; margin:.3rem 0 1rem; } .gv-lead .gv-rank { color:#FCD116; }
+    .gv-lead > img { position:absolute; z-index:-1; right:-3rem; top:-2rem; width:20rem; opacity:.12; animation:sealBreathe 7s ease-in-out infinite; }
+    @media (prefers-reduced-motion:reduce) { .gv-lead > img { animation:none; } .gv-card { transition:none; } }
+    nav a[data-tab] { white-space:nowrap; }
+    @media (max-width:520px) { #official-logo { width:2.75rem; height:2.75rem; } #main-header [data-i18n="brand_title"] { letter-spacing:0; font-size:.68rem; } #main-header [data-i18n="brand_sub"] { display:none; } #main-header > div > a { flex:1 1 0; gap:.5rem; } }
   </style>
 </head>
 
@@ -296,7 +341,7 @@
   <!-- En-tête fixe unique (sans bandeau supérieur ni croix) -->
   <div id="site-chrome" class="fixed top-[5px] inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
     <header id="main-header">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 min-h-[4.75rem] py-2 flex items-center justify-between gap-4">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 min-h-[4.75rem] py-2 flex flex-wrap lg:flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <a href="#accueil" onclick="transitionToSection('#accueil', 'Accueil')" class="flex items-center gap-3 group min-w-0">
           <img id="official-logo" src="rg.webp" alt="Sceau de la République gabonaise" class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0" />
           <div class="min-w-0">
@@ -309,9 +354,11 @@
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-6 text-[11px] font-semibold tracking-[0.15em] uppercase text-graphite shrink-0">
+        <nav class="hidden lg:flex order-last w-full justify-center flex-wrap items-center gap-x-7 gap-y-1 pt-2 border-t border-slate-100 text-[11px] font-semibold tracking-[0.15em] uppercase text-graphite shrink-0">
           <a href="#accueil" onclick="transitionToSection('#accueil', 'Accueil')" class="hover:text-gabon-green transition" data-i18n="nav_home">Accueil</a>
           <a href="#actualites" onclick="transitionToSection('#actualites', 'Actualités')" class="hover:text-gabon-green transition" data-i18n="nav_news">Actualités</a>
+          <a href="#gabon" data-tab="gabon" onclick="transitionToSection('#gabon', 'Gabon à distance')" class="hover:text-gabon-green transition">Gabon à distance</a>
+          <a href="#gouvernement" data-tab="gouvernement" onclick="transitionToSection('#gouvernement', 'Gouvernement')" class="hover:text-gabon-green transition">Gouvernement</a>
           <a href="#ministeres" onclick="transitionToSection('#ministeres', 'Ministres')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gabon-greenPale text-gabon-greenDark border border-gabon-green/30 hover:bg-gabon-green hover:text-white transition" data-i18n="nav_ministries">Ministres</a>
           <a href="#investir" onclick="transitionToSection('#investir', 'Investir')" class="hover:text-gabon-green transition" data-i18n="nav_invest">Investir</a>
           <a href="#videos" onclick="transitionToSection('#videos', 'WebTV')" class="hover:text-gabon-green transition" data-i18n="nav_videos">WebTV</a>
@@ -368,6 +415,8 @@
       <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-slate-200 px-5 py-4 space-y-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-ink">
         <a href="#accueil" onclick="toggleMobileNav(); transitionToSection('#accueil', 'Accueil');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_home">Accueil</a>
         <a href="#actualites" onclick="toggleMobileNav(); transitionToSection('#actualites', 'Actualités');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_news">Actualités</a>
+          <a href="#gabon" data-tab="gabon" onclick="toggleMobileNav(); transitionToSection('#gabon', 'Gabon à distance')" class="block py-1.5 hover:text-gabon-green">Gabon à distance</a>
+          <a href="#gouvernement" data-tab="gouvernement" onclick="toggleMobileNav(); transitionToSection('#gouvernement', 'Gouvernement')" class="block py-1.5 hover:text-gabon-green">Gouvernement</a>
         <a href="#ministeres" onclick="toggleMobileNav(); transitionToSection('#ministeres', 'Ministres');" class="block py-2 px-3 rounded-xl bg-gabon-greenPale text-gabon-greenDark font-bold" data-i18n="nav_ministries">Ministres</a>
         <a href="#investir" onclick="toggleMobileNav(); transitionToSection('#investir', 'Investir');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_invest">Investir</a>
         <a href="#videos" onclick="toggleMobileNav(); transitionToSection('#videos', 'WebTV');" class="block py-1.5 hover:text-gabon-green" data-i18n="nav_videos">WebTV</a>
@@ -559,6 +608,44 @@
             </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Le Gabon à distance -->
+    <section id="gabon" class="gx-dark py-20 lg:py-28">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-2xl space-y-3 mb-10">
+          <div class="inline-flex items-center gap-2.5 text-[11px] tracking-[0.26em] uppercase text-gabon-gold font-semibold"><span class="w-6 h-[2px] bg-gabon-gold"></span><span>Mbolo • Bienvenue chez vous</span></div>
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">Le Gabon à distance</h2>
+          <p class="text-sm sm:text-base font-light leading-relaxed text-white/75">Vous êtes loin ? Voyagez à travers les neuf provinces, suivez le pays en direct et accomplissez vos démarches, où que vous soyez.</p>
+        </div>
+          <div class="gx-glass px-6 py-4 mb-10 w-fit">
+            <div class="text-[10px] tracking-[0.2em] uppercase text-gabon-gold font-bold">En ce moment à Libreville</div>
+            <div id="gx-clock" class="font-display text-4xl font-semibold tabular-nums">--:--</div>
+            <div id="gx-date" class="text-xs text-white/70"></div>
+          </div>
+        </div>
+        <div id="gx-provinces" class="flex flex-wrap gap-2 mb-6"></div>
+        <div id="gx-stage" class="gx-stage gx-glass overflow-hidden p-7 sm:p-10 flex flex-col justify-end gap-3 mb-10"></div>
+        <div id="gx-experiences" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Gouvernement -->
+    <section id="gouvernement" class="gv py-20 lg:py-28">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+          <div class="inline-flex items-center gap-2.5 text-[11px] tracking-[0.26em] uppercase text-gabon-greenDark font-semibold"><span class="w-6 h-[2px] bg-gabon-gold"></span><span>Annuaire officiel</span><span class="w-6 h-[2px] bg-gabon-gold"></span></div>
+          <h2 class="font-display text-3xl sm:text-5xl text-ink font-semibold tracking-tight">Le Gouvernement</h2>
+          <p class="text-sm sm:text-base text-muted font-light">Tous les ministères réunis. Un clic ouvre le portail de chacun.</p>
+        </div>
+        <div class="gv-bar">
+          <div id="gx-filters" class="flex flex-wrap justify-center gap-2"></div>
+          <input id="gx-search" type="search" aria-label="Rechercher un ministère" placeholder="Rechercher un ministère ou un ministre…" class="gv-search" />
+        </div>
+        <div id="gx-gov"></div>
+        <p id="gx-none" class="hidden text-center text-sm text-muted">Aucun ministère ne correspond à cette recherche.</p>
       </div>
     </section>
 
@@ -902,6 +989,7 @@
     <span id="toast-msg"></span>
   </div>
 
+  <script src="gabon.js"></script>
   <script>
     /* Préchargeur anti-blocage : jamais bloquant au premier rendu, watchdog strict */
     let preloaderHideTimer = null;
@@ -1555,6 +1643,124 @@
     renderArchives('all');
     renderMinistries();
     initDailyUniqueVisitorCounter();
+
+    /* Le Gabon à distance, gouvernement et liens configurables */
+    (function () {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('presidence_portal_v1') || 'null')?.data || {}; } catch (e) {}
+      const X = { ...window.PORTAL_EXTRA };
+      Object.keys(X).forEach(k => { if (saved[k]) X[k] = saved[k]; });
+      const safe = u => /^https?:\/\/\S+$/i.test(String(u || '').trim()) ? String(u).trim() : '';
+      const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+      const link = (url, label, soon) => {
+        if (!safe(url)) return make('span', 'gx-btn gx-soon', soon);
+        const a = make('a', 'gx-btn', label + ' ↗'); a.href = safe(url); a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
+      };
+      const byId = id => document.getElementById(id);
+
+      const pills = byId('gx-provinces'), stage = byId('gx-stage');
+      function show(i) {
+        const p = X.PROVINCES[i];
+        [...pills.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+        const img = safe(p.image) || (/^data:image\//.test(p.image) ? p.image : '');
+        stage.style.backgroundImage = img ? `linear-gradient(to top,rgba(3,25,17,.92),rgba(3,25,17,.2)),url("${encodeURI(decodeURI(img))}")` : '';
+        stage.replaceChildren(
+          make('div', 'text-[10px] tracking-[0.24em] uppercase text-gabon-gold font-bold', 'Chef-lieu : ' + p.city),
+          make('h3', 'font-display text-3xl sm:text-4xl font-semibold', p.name),
+          make('p', 'max-w-xl text-sm sm:text-base text-white/85', p.desc),
+          make('p', 'text-xs text-white/65', p.see),
+          link(p.url, 'Visiter la province', 'Visite bientôt disponible'));
+        if (!img) { stage.insertAdjacentHTML('afterbegin', sealHtml()); stage.classList.add('seal-bg'); }
+      }
+      X.PROVINCES.forEach((p, i) => { const b = make('button', 'gx-pill', p.name); b.type = 'button'; b.onclick = () => show(i); pills.append(b); });
+      if (X.PROVINCES.length) show(0);
+
+      X.EXPERIENCES.forEach(e => {
+        const c = make('article', 'gx-card gx-glass p-6 flex flex-col gap-3');
+        c.append(make('div', 'text-3xl', e.icon), make('h3', 'font-display text-lg font-semibold', e.title), make('p', 'text-sm text-white/70', e.desc), link(e.url, e.button || 'Ouvrir', 'Bientôt disponible'));
+        byId('gx-experiences').append(c);
+      });
+
+      const plain = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+      // [clé, libellé, couleur, icône, mots du nom du ministère]
+      const DOMAINS = [
+        ['etat', 'État & souveraineté', '#0b6b45', 'M3 21h18M5 21V10m5 11V10m4 11V10m5 11V10M2 10l10-7 10 7z', /vice-presiden|defense|interieur(?!.*economie)|affaires etrangeres|justice|reforme|fonction publique|communication/],
+        ['eco', 'Économie', '#a67c00', 'M4 20V10m6 10V4m6 16v-7m6 7H2', /economie,|a l.economie|commerce|petrole|mines|pme|planification|numerique/],
+        ['social', 'Social & savoirs', '#2f62a8', 'M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z', /sante|education|enseignement|travail|sociales|jeunesse/],
+        ['terre', 'Territoires & nature', '#3f7d2c', 'M12 22v-7m0-13l-6 8h3l-4 5h14l-4-5h3z', /./]
+      ];
+      const domain = n => DOMAINS.find(d => d[4].test(plain(n))) || DOMAINS[3];
+      const seal = () => { const i = make('img'); i.src = sealSrc(); i.alt = ''; return i; };
+      const initials = n => String(n || '').split(/[\s-]+/).filter(Boolean).filter((_, i, a) => i === 0 || i === a.length - 1).map(w => w[0]).join('').toUpperCase();
+      const face = m => {
+        const ring = make('div', 'gv-face'), src = safe(m.photo) || (/^data:image\//.test(m.photo || '') ? m.photo : '');
+        if (src) { const i = make('img'); i.src = src; i.alt = m.holder || ''; ring.append(i); } else ring.append(make('span', '', initials(m.holder)));
+        return ring;
+      };
+      const secure = u => /^https:\/\//i.test(safe(u)) ? safe(u) : '';
+      const cards = [];
+      const card = (m, lead) => {
+        const d = DOMAINS.find(x => x[0] === plain(m.domain || '').trim()) || domain(m.name), c = make('article', 'gv-card' + (lead ? ' gv-lead' : ''));
+        c.style.setProperty('--c', d[2]);
+        c.dataset.q = plain(m.name + ' ' + m.holder + ' ' + m.rank); c.dataset.d = d[0];
+        const login = secure(m.login);
+        const enter = make(login ? 'a' : 'button', 'gx-btn' + (login ? '' : ' gx-soon'), login ? 'Se connecter ↗' : 'Connexion non reliée');
+        if (login) { enter.href = login; enter.target = '_blank'; enter.rel = 'noopener noreferrer'; } else { enter.type = 'button'; enter.onclick = () => showToast('La page de connexion de ce ministère n’est pas encore reliée.'); }
+        const actions = make('div', 'gv-actions'); actions.append(enter);
+        if (safe(m.url)) actions.append(link(m.url, 'Portail', ''));
+        const texts = [make('div', 'gv-rank', m.rank), make('h3', '', m.name), make('p', '', m.holder), actions];
+        c.onclick = e => { if (!e.target.closest('a,button')) enter.click(); };
+        if (lead) { const box = make('div', 'flex flex-col items-start'); box.append(...texts); c.append(seal(), face(m), box); }
+        else { const head = make('div', 'gv-head'); head.innerHTML = svg(d[3]); head.append(seal()); c.append(head, face(m), ...texts); }
+        cards.push(c); return c;
+      };
+      const groups = [['', m => /vice/i.test(m.rank)], ['Ministres d’État', m => /d.[ÉE]tat/i.test(m.rank)], ['Ministres', m => !/vice|d.[ÉE]tat|délégué/i.test(m.rank)], ['Ministres délégués', m => /délégué/i.test(m.rank)]];
+      groups.forEach(([title, test], g) => {
+        const list = X.GOV.filter(test); if (!list.length) return;
+        const block = make('div', 'mb-4');
+        if (title) block.append(make('div', 'gv-title', title));
+        const grid = make('div', g === 0 ? 'space-y-5' : 'gv-grid' + (g === 2 ? '' : ' gv-state'));
+        list.forEach(m => grid.append(card(m, g === 0)));
+        block.append(grid); byId('gx-gov').append(block);
+      });
+      let current = 'all';
+      const filter = () => {
+        const q = plain(byId('gx-search').value.trim()); let n = 0;
+        cards.forEach(c => { const ok = c.dataset.q.includes(q) && (current === 'all' || c.dataset.d === current); c.style.display = ok ? '' : 'none'; if (ok) n++; });
+        [...byId('gx-gov').children].forEach(b => b.style.display = [...b.querySelectorAll('.gv-card')].some(c => c.style.display !== 'none') ? '' : 'none');
+        byId('gx-none').classList.toggle('hidden', n > 0);
+      };
+      [['all', 'Tous'], ...DOMAINS].forEach(([key, label]) => {
+        const b = make('button', 'gv-chip', label); b.type = 'button'; b.setAttribute('aria-pressed', key === 'all');
+        b.onclick = () => { current = key; [...byId('gx-filters').children].forEach(x => x.setAttribute('aria-pressed', x === b)); filter(); };
+        byId('gx-filters').append(b);
+      });
+      byId('gx-search').oninput = filter;
+
+      window.PORTAL_TEXTS.forEach(([key, , selector]) => {
+        const value = String(X.texts[key] || '').trim(), target = document.querySelector(selector);
+        if (value && target) { target.removeAttribute('data-i18n'); target.textContent = value; }
+      });
+
+      const tick = () => {
+        const now = new Date(), tz = { timeZone: 'Africa/Libreville' };
+        byId('gx-clock').textContent = now.toLocaleTimeString('fr-FR', { ...tz, hour: '2-digit', minute: '2-digit' });
+        byId('gx-date').textContent = now.toLocaleDateString('fr-FR', { ...tz, weekday: 'long', day: 'numeric', month: 'long' });
+      };
+      tick(); setInterval(tick, 15000);
+
+      // Lien collé dans l'administration : l'onglet ouvre ce lien au lieu de la section.
+      window.PORTAL_TABS.forEach(([id]) => {
+        const url = safe(X.links['tab_' + id]);
+        if (!url) return;
+        document.querySelectorAll(`header a[href="#${id}"], #mobile-nav a[href="#${id}"], #mobile-nav button[data-i18n="nav_contact"], footer a[href="#${id}"]`).forEach(a => {
+          if (a.matches('[data-i18n="nav_contact"]') && id !== 'ecrire') return;
+          if (a.querySelector('img')) return;
+          a.onclick = ev => { ev.preventDefault(); window.open(url, '_blank', 'noopener'); };
+        });
+      });
+    })();
     updateSiteChromeHeight();
   </script>
 <a href="admin.html" class="fixed bottom-4 left-4 z-40 rounded-full bg-slate-900 text-white px-4 py-2 text-xs shadow-lg" title="Administration locale">Administration</a>
