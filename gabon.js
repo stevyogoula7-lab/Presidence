@@ -50,18 +50,7 @@ const PROVINCES=[
  p('Ogooué-Maritime','Port-Gentil','La capitale économique, entre pétrole, lagunes et nature sauvage.','Parc de Loango • Lagune Fernan-Vaz • Port-Gentil'),
  p('Woleu-Ntem','Oyem','Le nord agricole : cacao, hévéa et carrefour avec le Cameroun et la Guinée équatoriale.','Oyem • Bitam • Plantations')
 ];
-const x=(icon,title,desc,button)=>({icon,title,desc,button,url:''});
-const EXPERIENCES=[
- x('🌍','Visite virtuelle','Parcourez Libreville, les parcs nationaux et les sites emblématiques en images et à 360°.','Commencer la visite'),
- x('📺','Télévision en direct','Suivez les chaînes gabonaises comme à la maison.','Regarder'),
- x('📻','Radio en direct','Les voix, l’actualité et la musique du pays en continu.','Écouter'),
- x('🥁','Culture & musique','Danses, masques, contes et artistes d’hier et d’aujourd’hui.','Découvrir'),
- x('🍲','Saveurs du pays','Poulet nyembwé, feuilles de manioc, poisson braisé : les recettes qui rappellent la maison.','Voir les recettes'),
- x('🛂','Démarches à distance','Passeport, état civil, carte consulaire et ambassades pour les Gabonais de l’étranger.','Accéder aux services'),
- x('🤝','Diaspora & familles','Associations, évènements et entraide près de chez vous.','Rejoindre'),
- x('💼','Investir depuis l’étranger','Créer une entreprise ou soutenir un projet au pays.','Se renseigner')
-];
-window.PORTAL_EXTRA={GOV,PROVINCES,EXPERIENCES,links:{}};
+window.PORTAL_EXTRA={GOV,PROVINCES,links:{}};
 window.PORTAL_EXTRA.texts={};
 // Textes du site modifiables dans l'administration : [clé, libellé, sélecteur]. Vide = texte d'origine.
 window.PORTAL_TEXTS=[
@@ -79,4 +68,29 @@ window.PORTAL_TEXTS=[
  ['textsTitle','Textes officiels : titre','#textes h2']
 ];
 window.PORTAL_TABS=[['accueil','Accueil'],['actualites','Actualités'],['gabon','Gabon à distance'],['gouvernement','Gouvernement'],['ministeres','Ministres'],['investir','Investir'],['videos','WebTV'],['textes','Textes'],['ecrire','Contact']];
+})();
+
+// Masques : dessins stylisés d'évocation (pas des reproductions). Une vraie photo peut les remplacer dans l'administration.
+(function(){
+const W='#f3ead7',K='#1d1410',R='#a93a22',O='#c98a2e',B='#6b3f22';
+const svg=body=>`<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const eyes=(y,dx=26,c=K)=>`<path d="M${100-dx-15} ${y}q15-12 30 0q-15 8-30 0zM${100+dx-15} ${y}q15-12 30 0q-15 8-30 0z" fill="${c}"/>`;
+const lips=(y,c=R)=>`<path d="M84 ${y}q8-9 16-3q8-6 16 3q-16 14-32 0z" fill="${c}"/>`;
+const raffia=(y=200)=>Array.from({length:17},(_,i)=>`<path d="M${36+i*8} ${y}q${(i-8)*1.5} 25 ${(i-8)*3} 52" stroke="${i%2?'#d8b46a':'#a9843f'}" stroke-width="4" fill="none"/>`).join('');
+const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="${B}" stroke-width="5"/>`;
+const oval='M100 40C150 40 164 90 156 138C148 190 122 222 100 222S52 190 44 138C36 90 50 40 100 40z';
+const small=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-100 -130)">${face(oval,W)}${eyes(125)}<path d="M100 130v30" stroke="${B}" stroke-width="4"/>${lips(182)}</g>`;
+const M={
+ 'Estuaire':['Ngon’ Tang','Fang',svg(small(45,128,.5)+small(155,128,.5)+small(100,120,.95)+`<path d="M62 62q38-40 76 0" stroke="${K}" stroke-width="14" fill="none"/>`)],
+ 'Haut-Ogooué':['Kidumu','Téké',svg(`<circle cx="100" cy="130" r="88" fill="${W}" stroke="${B}" stroke-width="7"/><path d="M14 130h172" stroke="${K}" stroke-width="9"/><path d="M38 100q62-62 124 0M55 110q45-42 90 0" stroke="${R}" stroke-width="10" fill="none"/><path d="M38 160q62 62 124 0M55 150q45 42 90 0" stroke="${K}" stroke-width="10" fill="none"/>${eyes(130,34,K)}<path d="M92 66l8-18 8 18-8 36z" fill="${O}"/><circle cx="55" cy="178" r="7" fill="${R}"/><circle cx="145" cy="178" r="7" fill="${R}"/>`)],
+ 'Moyen-Ogooué':['Okukwé','Galoa (Myènè)',svg(raffia()+face(oval,W)+`<path d="M62 56h76l-38 52z" fill="${K}"/><path d="M70 212h60l-30-34z" fill="${O}"/>${eyes(130)}<path d="M100 120v42" stroke="${B}" stroke-width="4"/>${lips(178,K)}`)],
+ 'Ngounié':['Oso','Tsogho',svg(`<path d="M40 100q60-105 120 0l14 80q-20-20-22-50H48q-2 30-22 50z" fill="#2b221d"/>`+face(oval,W)+eyes(122)+`<path d="M100 92v62l-9 6h18" stroke="${B}" stroke-width="4" fill="none"/>${lips(186)}`+[66,78,90,100,110,122,134].map((x,i)=>`<circle cx="${x}" cy="${70-Math.sin(i/6*Math.PI)*12}" r="4.5" fill="${R}"/>`).join(''))],
+ 'Nyanga':['Mukudji','Punu',svg(`<path d="M100 6c34 0 40 30 28 46c40 6 52 50 46 92q-4 40-24 52q10-60-10-90H60q-20 30-10 90q-20-12-24-52c-6-42 6-86 46-92C60 36 66 6 100 6z" fill="${K}"/>`+face('M100 62c38 0 52 34 46 72c-6 44-28 74-46 74s-40-30-46-74c-6-38 8-72 46-72z',W)+`<path d="M58 128q18-14 34 0M108 128q16-14 34 0" stroke="${K}" stroke-width="4" fill="none"/>${eyes(136,24)}${lips(180)}`+[[100,96],[90,105],[110,105],[100,114],[100,105]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${R}"/>`).join(''))],
+ 'Ogooué-Ivindo':['Emboli','Kota',svg(face('M100 24C156 24 170 92 150 150L126 232H74L50 150C30 92 44 24 100 24z',W)+`<path d="M100 26v92" stroke="${R}" stroke-width="16"/><circle cx="72" cy="112" r="24" fill="${K}"/><circle cx="128" cy="112" r="24" fill="${K}"/><circle cx="72" cy="112" r="8" fill="${W}"/><circle cx="128" cy="112" r="8" fill="${W}"/><path d="M100 120l-12 48h24z" fill="${O}"/>${lips(196)}`+[[70,62],[130,62],[62,82],[140,84],[78,48],[122,46],[66,158],[134,158],[76,186],[124,186],[88,216],[112,216]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="${i%3?K:R}"/>`).join(''))],
+ 'Ogooué-Lolo':['Mukuyi','Nzébi',svg(raffia(205)+face(oval,W)+`<path d="M52 82q48-62 96 0q-48-22-96 0z" fill="${K}"/><path d="M60 100q20-18 36 2M104 102q16-20 36-2" stroke="${R}" stroke-width="6" fill="none"/>${eyes(122)}<path d="M100 112v44" stroke="${B}" stroke-width="5"/><path d="M58 150l20 12M142 150l-20 12" stroke="${R}" stroke-width="5"/>${lips(184,K)}`)],
+ 'Ogooué-Maritime':['Okukwé','Orungu et Nkomi (Myènè)',svg(raffia()+`<path d="M46 90q54-100 108 0z" fill="${K}"/>`+face(oval,W)+`<path d="M70 66l30 36 30-36z" fill="${R}"/><path d="M78 208l22-30 22 30z" fill="${K}"/>${eyes(128)}${lips(168)}`)],
+ 'Woleu-Ntem':['Ngil','Fang',svg(face('M100 8C142 8 160 48 150 86C140 124 134 170 122 222Q100 256 78 222C66 170 60 124 50 86C40 48 58 8 100 8z',W)+`<path d="M58 90q22-26 42 0q20-26 42 0M100 90v96" stroke="${B}" stroke-width="6" fill="none"/>${eyes(104,22)}<path d="M82 212q18-10 36 0" stroke="${K}" stroke-width="6" fill="none"/><path d="M100 14v58" stroke="${O}" stroke-width="5" stroke-dasharray="3 9"/>`)]
+};
+window.PORTAL_MASKS=M;
+window.PORTAL_EXTRA.PROVINCES.forEach(p=>{p.maskName=M[p.name][0]+' • '+M[p.name][1];p.maskImage=''});
 })();

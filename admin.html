@@ -9,12 +9,13 @@ const KEY='presidence_portal_v1', DRAFT=KEY+'_draft';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const initial=()=>({...clone(PORTAL_SEED),...clone(PORTAL_EXTRA),settings:{brand:'Présidence de la République Gabonaise',subtitle:'Portail Officiel • presidence.ga',logo:'rg.webp',hero:'Un Gabon ouvert, souverain et durable.'}});
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
-let data={...initial(),...(read(DRAFT)||read(KEY)?.data)}, current='links', editing=null;
-const modules={links:'🔗 Liens des onglets et portails',photos:'📷 Photos des ministres',texts:'✏️ Textes du site',settings:'Réglages du site',GOV:'Gouvernement',PROVINCES:'Provinces',EXPERIENCES:'Gabon à distance',CONTENT:'Rédaction / Actualités',PUB_ALERTS:'Alertes de publication',ARCHIVES:'Textes officiels',MINISTRIES:'Ministères',SECTORS:'Investissement',VIDEOS:'WebTV / Vidéos'};
+let data={...initial(),...(read(DRAFT)||read(KEY)?.data)};
+data.PROVINCES=data.PROVINCES.map(p=>({...PORTAL_EXTRA.PROVINCES.find(d=>d.name===p.name),...p}));
+let  current='links', editing=null;
+const modules={links:'🔗 Liens des onglets et portails',photos:'📷 Photos des ministres',texts:'✏️ Textes du site',settings:'Réglages du site',GOV:'Gouvernement',PROVINCES:'Provinces',CONTENT:'Rédaction / Actualités',PUB_ALERTS:'Alertes de publication',ARCHIVES:'Textes officiels',MINISTRIES:'Ministères',SECTORS:'Investissement',VIDEOS:'WebTV / Vidéos'};
 const fields={
 GOV:[['rank','Fonction'],['name','Ministère'],['holder','Titulaire'],['photo','Photo du titulaire (facultatif)','image'],['login','Lien de la page de connexion (https://…)'],['domain','Domaine : etat, eco, social ou terre (vide = automatique)'],['url','Lien du portail (https://…)']],
-PROVINCES:[['name','Province'],['city','Chef-lieu'],['desc','Présentation','area'],['see','À voir'],['image','Photo (facultatif)','image'],['url','Lien de la visite (https://…)']],
-EXPERIENCES:[['icon','Symbole (emoji)'],['title','Titre'],['desc','Description','area'],['button','Texte du bouton'],['url','Lien (https://…)']],
+PROVINCES:[['name','Province'],['city','Chef-lieu'],['desc','Présentation','area'],['see','À voir'],['maskName','Nom du masque'],['maskImage','Photo du masque (remplace le dessin)','image'],['image','Photo (facultatif)','image'],['url','Lien de la visite (https://…)']],
 settings:[['brand','Nom du site'],['subtitle','Sous-titre'],['logo','Logo (URL ou fichier)'],['hero','Titre d’accueil'],['portrait','Photo du Président (facultatif)','image']],
 CONTENT:[['tag','Rubrique'],['date','Date'],['title','Titre'],['summary','Texte de la dépêche','area'],['image','Image de l’actualité (facultatif)','image'],['video','Vidéo de l’actualité (facultatif)','video']],
 PUB_ALERTS:[['short','Libellé court'],['tag','Catégorie'],['title','Titre'],['id','Identifiant de la dépêche']],
@@ -34,7 +35,6 @@ const group=(title,help,items)=>{const p=node('div');p.className='panel';p.appen
 group('Onglets du menu','Laissez vide pour que l’onglet mène à la section du site.',PORTAL_TABS.map(([id,label])=>[label,data.links['tab_'+id],v=>data.links['tab_'+id]=v]));
 group('Portails des ministères','Un champ par ministère.',data.GOV.map(m=>[m.name,m.url,v=>m.url=v]));
 group('Pages de connexion des ministères','Collez l’adresse https de la vraie page de connexion de chaque ministère.',data.GOV.map(m=>[m.name,m.login,v=>m.login=v]));
-group('Services « Gabon à distance »','Télévision, radio, visite virtuelle, démarches…',data.EXPERIENCES.map(x=>[x.title,x.url,v=>x.url=v]));
 group('Visites des provinces','',data.PROVINCES.map(x=>[x.name,x.url,v=>x.url=v]));
 const save=node('button','Enregistrer les liens');save.className='primary';form.append(save);
 form.onsubmit=e=>{e.preventDefault();rows.forEach(([i,set])=>set(i.value.trim()));try{persist();msg('Liens enregistrés. Cliquez sur « Publier les modifications » pour mettre à jour le site.');scrollTo(0,0)}catch(err){msg('Erreur : '+err.message)}};c.append(form)}
